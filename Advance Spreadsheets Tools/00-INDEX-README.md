@@ -6,11 +6,24 @@
 
 ---
 
-## Folder Location
+## For students (quick start)
+
+1. Read this index fully once  
+2. Study units in order  
+3. Type every example yourself  
+4. Complete lab manual practicals (if listed)  
+5. Finish home assignments (if listed)  
+6. Attempt the practice exam before MSE/SEE  
+
+Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
+
+## Repository path
 
 ```
-Desktop\test\Advance Spreadsheets Tools\
+Advance Spreadsheets Tools/
 ```
+
+Open this folder on GitHub or after cloning the repo.
 
 ## Unit Index
 
@@ -25,18 +38,7 @@ Desktop\test\Advance Spreadsheets Tools\
 
 ## Also Available
 
-Data Structure notes are in:
-
-```
-Desktop\test\Data structure\
-```
-
-## How to Use These Notes
-
-1. Read definitions and steps carefully  
-2. Practice every lab exercise in MS Excel / Google Sheets  
-3. Solve short & long questions at end of each unit  
-4. Attempt the full practice exam before internals/externals  
+Data Structure notes: [Data structure](../Data%20structure/00-INDEX-README.md)
 
 ## Software Needed
 

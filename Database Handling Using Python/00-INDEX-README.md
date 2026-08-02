@@ -8,11 +8,24 @@
 
 ---
 
-## Folder Location
+## For students (quick start)
+
+1. Read this index fully once  
+2. Study units in order  
+3. Type every example yourself  
+4. Complete lab manual practicals (if listed)  
+5. Finish home assignments (if listed)  
+6. Attempt the practice exam before MSE/SEE  
+
+Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
+
+## Repository path
 
 ```
-Desktop\test\Database Handling Using Python\
+Database Handling Using Python/
 ```
+
+Open this folder on GitHub or after cloning the repo.
 
 ## Unit Index
 
@@ -45,13 +58,6 @@ Desktop\test\Database Handling Using Python\
 | CO3 | Understand how database connects with Python |
 | CO4 | Analysis and basic data visualization using Python |
 | CO5 | Importance of data analysis and the Python language |
-
-## How to Use These Notes
-
-1. Complete **Unit 0 (Preparation)** first — install SQLite and practice DDL/DML  
-2. Study each unit: read theory → run every example → solve exercises  
-3. Complete corresponding lab practicals from the Lab Manual  
-4. Attempt the Practice Exam before MSE / SEE  
 
 ## Recommended Books
 

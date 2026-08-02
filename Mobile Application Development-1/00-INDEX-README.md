@@ -11,11 +11,24 @@
 
 ---
 
-## Folder Location
+## For students (quick start)
+
+1. Read this index fully once  
+2. Study units in order  
+3. Type every example yourself  
+4. Complete lab manual practicals (if listed)  
+5. Finish home assignments (if listed)  
+6. Attempt the practice exam before MSE/SEE  
+
+Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
+
+## Repository path
 
 ```
-Desktop\test\Mobile Application Development-1\
+Mobile Application Development-1/
 ```
+
+Open this folder on GitHub or after cloning the repo.
 
 ## Unit Index
 
@@ -60,8 +73,6 @@ Desktop\test\Mobile Application Development-1\
 
 ## Other Sem-3 Notes in This Project
 
-```
-Desktop\test\Data structure\
-Desktop\test\Advance Spreadsheets Tools\
-Desktop\test\Mobile Application Development-1\
-```
+- [Data structure](../Data%20structure/00-INDEX-README.md)
+- [Advance Spreadsheets Tools](../Advance%20Spreadsheets%20Tools/00-INDEX-README.md)
+- [Mobile Application Development-1](../Mobile%20Application%20Development-1/00-INDEX-README.md)

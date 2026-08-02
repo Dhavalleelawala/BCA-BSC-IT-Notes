@@ -11,11 +11,24 @@
 
 ---
 
-## Folder Location
+## For students (quick start)
+
+1. Read this index fully once  
+2. Study units in order  
+3. Type every example yourself  
+4. Complete lab manual practicals (if listed)  
+5. Finish home assignments (if listed)  
+6. Attempt the practice exam before MSE/SEE  
+
+Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
+
+## Repository path
 
 ```
-Desktop\test\Testing and Its Application\
+Testing and Its Application/
 ```
+
+Open this folder on GitHub or after cloning the repo.
 
 ## Unit Index
 
@@ -60,10 +73,8 @@ Desktop\test\Testing and Its Application\
 
 ## Other Sem-3 Notes
 
-```
-Desktop\test\Data structure\
-Desktop\test\Advance Spreadsheets Tools\
-Desktop\test\Mobile Application Development-1\
-Desktop\test\Software Engineering\
-Desktop\test\Testing and Its Application\
-```
+- [Data structure](../Data%20structure/00-INDEX-README.md)
+- [Advance Spreadsheets Tools](../Advance%20Spreadsheets%20Tools/00-INDEX-README.md)
+- [Mobile Application Development-1](../Mobile%20Application%20Development-1/00-INDEX-README.md)
+- [Software Engineering](../Software%20Engineering/00-INDEX-README.md)
+- [Testing and Its Application](../Testing%20and%20Its%20Application/00-INDEX-README.md)

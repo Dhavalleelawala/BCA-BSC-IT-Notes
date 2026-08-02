@@ -5,11 +5,24 @@
 
 ---
 
-## Folder Location
+## For students (quick start)
+
+1. Read this index fully once  
+2. Study units in order  
+3. Type every example yourself  
+4. Complete lab manual practicals (if listed)  
+5. Finish home assignments (if listed)  
+6. Attempt the practice exam before MSE/SEE  
+
+Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
+
+## Repository path
 
 ```
-Desktop\test\Data structure\
+Data structure/
 ```
+
+Open this folder on GitHub or after cloning the repo.
 
 ## Unit Index
 
@@ -23,18 +36,6 @@ Desktop\test\Data structure\
 | 6 | `Unit6-Graphs-Searching-Sorting-Hashing.md` | Graphs, BFS/DFS, Shortest Path, Searching, Sorting, Hashing |
 | — | `Practice-Exam-Full-Paper.md` | Full theory + practical + viva practice exam |
 
-## How to Use These Notes
-
-1. Read definitions and diagrams carefully  
-2. Dry-run every algorithm at least once on paper  
-3. Practice C programs in lab  
-4. Solve short & long questions at end of each unit  
-5. Attempt the full practice exam before internals/externals  
-
 ## Related Subject
 
-Advance Spreadsheets Tools notes:
-
-```
-Desktop\test\Advance Spreadsheets Tools\
-```
+Advance Spreadsheets Tools notes: [Advance Spreadsheets Tools](../Advance%20Spreadsheets%20Tools/00-INDEX-README.md)

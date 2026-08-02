@@ -8,11 +8,24 @@
 
 ---
 
-## Folder Location
+## For students (quick start)
+
+1. Read this index fully once  
+2. Study units in order  
+3. Type every example yourself  
+4. Complete lab manual practicals (if listed)  
+5. Finish home assignments (if listed)  
+6. Attempt the practice exam before MSE/SEE  
+
+Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
+
+## Repository path
 
 ```
-Desktop\test\Web Designing-I\
+Web Designing-I/
 ```
+
+Open this folder on GitHub or after cloning the repo.
 
 ## Unit Index
 
@@ -40,14 +53,6 @@ Desktop\test\Web Designing-I\
 | CO3 | Use JavaScript for interactivity and dynamic content |
 | CO4 | Integrate HTML5, CSS, Bootstrap, and JavaScript into cohesive web apps |
 | CO5 | Apply industry practices: optimization, version control, responsive design |
-
-## How to Use These Notes
-
-1. Study Unit 1 first (HTML5 + CSS foundation)  
-2. Build Bootstrap layouts in Unit 2  
-3. Learn JavaScript basics → objects/DOM → functions/validation  
-4. Complete each lab practical after the related unit  
-5. Attempt the Practice Exam before MSE / SEE  
 
 ## Recommended Books
 

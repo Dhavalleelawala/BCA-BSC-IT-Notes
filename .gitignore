@@ -1,0 +1,31 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*~
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+
+# Compiled / runtime
+*.exe
+*.o
+*.obj
+*.class
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local databases / exports students may create while practicing
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+!**/sample*.csv
+
+# Office temp
+~$*
