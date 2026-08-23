@@ -1,6 +1,6 @@
 # Lab Practicals Manual — Fundamentals of Web Framework and Services
 
-**Course Code:** 006301503  
+**Course Code:** 006302503  
 **Course Name:** Fundamentals of Web Framework and Services  
 **Practical Hours:** 4 hrs/week × 15 = **60 hrs**  
 **Assessment:** Laboratory Assessment + Context problems/programs  

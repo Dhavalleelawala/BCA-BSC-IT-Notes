@@ -1,6 +1,6 @@
 # Practice Exam — Fundamentals of Web Framework and Services
 
-**Course Code:** 006301503  
+**Course Code:** 006302503  
 **Course Name:** Fundamentals of Web Framework and Services  
 **Semester:** 5th Sem | Major Course  
 **Practice Paper for:** MSE / SEE  

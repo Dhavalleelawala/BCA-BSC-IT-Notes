@@ -1,6 +1,6 @@
 # Fundamentals of Web Framework and Services — Sem 5 Teaching Pack
 
-**Course Code:** 006301503  
+**Course Code:** 006302503  
 **Course Type:** Major Course  
 **Semester:** 5th Sem  
 **Course Name:** Fundamentals of Web Framework and Services  
@@ -17,7 +17,8 @@
 2. Study units in order (Unit 1 → Unit 5)  
 3. Type every example yourself  
 4. Complete [Lab Practicals Manual](./Lab-Practicals-Manual.md)  
-5. Attempt the [Practice Exam](./Practice-Exam-Full-Paper.md) before MSE/SEE  
+5. Complete [Home Assignments](./Home-Assignments.md)  
+6. Attempt the [Practice Exam](./Practice-Exam-Full-Paper.md) before MSE/SEE  
 
 Also read: [Student Guide](../STUDENT-GUIDE.md) · [All Subjects](../README.md)
 
@@ -38,17 +39,28 @@ Fundamentals of Web Framework and Services/
 | Unit 4 — PHP–Python Integration | [`Unit4-PHP-Python-Integration.md`](./Unit4-PHP-Python-Integration.md) | 6 | 20% |
 | Unit 5 — Flask Framework | [`Unit5-Flask-Framework.md`](./Unit5-Flask-Framework.md) | 6 | 20% |
 | Lab Manual | [`Lab-Practicals-Manual.md`](./Lab-Practicals-Manual.md) | 60 | — |
+| Home Assignments | [`Home-Assignments.md`](./Home-Assignments.md) | — | CA / PLE |
 | Practice Exam | [`Practice-Exam-Full-Paper.md`](./Practice-Exam-Full-Paper.md) | — | Full exam |
 
-## Course Outcomes
+Each unit note uses the same teaching style: **simple words → detailed explanation → practice program(s) with output**.
+
+## Course Outcomes (official)
 
 | CO | Outcome |
 |---|---|
-| CO1 | Explain PHP fundamentals including syntax, variables, data types, operators, control structures, arrays, and loops for building dynamic web scripts. |
-| CO2 | Apply PHP functions for forms, files, cookies, sessions, filters, JSON, OOP, regular expressions, and exception handling in web applications. |
-| CO3 | Design and implement PHP–database applications using MySQL/MongoDB for CRUD operations and Ajax-based backend search processing. |
-| CO4 | Integrate PHP and Python using shell execution and Python subprocess/OS modules for cross-language script execution and file-system operations. |
-| CO5 | Develop Flask-based web applications using routing, Jinja2 templates, HTTP methods, sessions, form handling, file upload, and redirection. |
+| CO1 | Understand the concepts of an Open-Source Web Based Dynamic Scripting Language. |
+| CO2 | Understand the concepts of an Open-Source Database. |
+| CO3 | Connect databases with Python and PHP. |
+| CO4 | Install the Flask environment and use it with Python. |
+
+### CO–Unit map
+
+| CO | Units |
+|---|---|
+| CO1 | Unit 1, Unit 2 (PHP) |
+| CO2 | Unit 3 (MySQL / MongoDB) |
+| CO3 | Unit 3, Unit 4 |
+| CO4 | Unit 5 (Flask) |
 
 ## Recommended Books
 
@@ -71,3 +83,4 @@ Fundamentals of Web Framework and Services/
 - [TutorialsPoint PHP](https://www.tutorialspoint.com/php/index.htm)
 - [Flask Official Docs](https://flask.palletsprojects.com/)
 - [CodeStepByStep YouTube](https://www.youtube.com/@codestepbystep)
+- [NPTEL/SWAYAM — PHP and MySQL (IIT Bombay Spoken Tutorial)](https://onlinecourses.swayam2.ac.in/aic20_sp32/preview)

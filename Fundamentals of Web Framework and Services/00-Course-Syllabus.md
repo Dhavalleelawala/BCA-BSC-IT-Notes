@@ -5,7 +5,7 @@
 |---|---|
 | **Semester** | 5th Sem |
 | **Type of Course** | Major Course |
-| **Course Code** | 006301503 |
+| **Course Code** | 006302503 |
 | **Course Name** | Fundamentals of Web Framework and Services |
 | **Course Prerequisites** | Basic knowledge of Scripting Language HTML and Python |
 
@@ -64,21 +64,19 @@ SEE = Semester End Examination · CA = Continuous Assessment · Th = Theory · P
 
 | CO | Course Outcome |
 |---|---|
-| **CO1** | Explain PHP fundamentals including syntax, variables, data types, operators, control structures, arrays, and loops for building dynamic web scripts. |
-| **CO2** | Apply PHP functions for forms, files, cookies, sessions, filters, JSON, OOP, regular expressions, and exception handling in web applications. |
-| **CO3** | Design and implement PHP–database applications using MySQL/MongoDB for CRUD operations and Ajax-based backend search processing. |
-| **CO4** | Integrate PHP and Python using shell execution and Python subprocess/OS modules for cross-language script execution and file-system operations. |
-| **CO5** | Develop Flask-based web applications using routing, Jinja2 templates, HTTP methods, sessions, form handling, file upload, and redirection. |
+| **CO1** | To make students understand the concepts of Open-Source Web Based Dynamic Scripting Language. |
+| **CO2** | To make students understand the concepts of Open-Source Database. |
+| **CO3** | Students will learn to connect databases with Python and PHP. |
+| **CO4** | Students will get the knowledge to install environment of Flask and use with Python. |
 
 ### CO–Unit Mapping
 
 | CO | Unit | Bloom’s Focus |
 |---|---|---|
-| CO1 | Unit 1 — PHP Fundamentals | Remember / Understand / Apply |
-| CO2 | Unit 2 — PHP Functions | Apply / Analyse |
-| CO3 | Unit 3 — PHP–Database | Apply / Analyse / Create |
-| CO4 | Unit 4 — PHP–Python Integration | Apply / Analyse |
-| CO5 | Unit 5 — Flask Framework | Apply / Create |
+| CO1 | Unit 1 & 2 — PHP | Remember / Understand / Apply |
+| CO2 | Unit 3 — PHP–Database | Understand / Apply |
+| CO3 | Unit 3 & 4 — DB + PHP–Python | Apply / Analyse |
+| CO4 | Unit 5 — Flask Framework | Apply / Create |
 
 ---
 
@@ -116,14 +114,15 @@ SEE = Semester End Examination · CA = Continuous Assessment · Th = Theory · P
 - https://www.youtube.com/@codestepbystep
 - https://flask.palletsprojects.com/
 - https://www.w3schools.com/python/
+- https://onlinecourses.swayam2.ac.in/aic20_sp32/preview
 
 ---
 
 ## 8. EQUIVALENT / CORRESPONDING COURSE ON NPTEL (SWAYAM)
 
-*(To be mapped by the institute as per current NPTEL/SWAYAM offerings for PHP / Flask / Web Frameworks.)*
+**Official equivalent course:** [PHP and MySQL — IIT Bombay Spoken Tutorial (SWAYAM `aic20_sp32`)](https://onlinecourses.swayam2.ac.in/aic20_sp32/preview)
 
-Suggested related NPTEL areas:
+Related NPTEL / SWAYAM areas (extra reading):
 - Web Application Development
 - Programming, Data Structures and Algorithms using Python
 - Database Management System
@@ -208,13 +207,16 @@ Suggested related NPTEL areas:
 - Flask app run demonstration  
 - Viva based on code written by the student  
 
+### Home assignments (support for Quiz / Self-study)
+See [`Home-Assignments.md`](./Home-Assignments.md) — three assignments covering all five units, with theory + practice programs.  
+
 ---
 
 ## 13. DOCUMENT CONTROL
 
 | Item | Detail |
 |---|---|
-| Course Code | 006301503 |
+| Course Code | 006302503 |
 | Course Title | Fundamentals of Web Framework and Services |
 | Semester | 5th |
 | Credits | 4 (Th 2 + Pr 4) |

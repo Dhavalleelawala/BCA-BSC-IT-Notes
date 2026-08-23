@@ -1,88 +1,90 @@
 # Unit 1: PHP Fundamentals
 
-**Course:** Fundamentals of Web Framework and Services (006301503) — Semester 5  
-**Hours:** 6 | **Weightage:** 20%  
-**Level:** Beginner  
+**Course:** Fundamentals of Web Framework and Services (006302503) — Semester 5  
+**Hours:** 6 | **Weightage:** 20% | **CO:** CO1  
+**Textbooks:** Leon Atkinson — *Core PHP Programming* · Steven Holzner — *The Complete Reference PHP*
+
+---
+
+## How to read this unit
+
+For every topic you will find:
+
+| Block | What it is |
+|---|---|
+| **In simple words** | Easy meaning (2-mark style) |
+| **In detail** | Full classroom explanation |
+| **Practice program** | Type this in XAMPP and see output |
+
+**Lab setup:** Install **XAMPP** → start **Apache** → save files in `C:\xampp\htdocs\unit1\` → open `http://localhost/unit1/filename.php`
 
 ---
 
 ## Table of Contents
 
-1. [Introduction to PHP](#1-introduction-to-php)
-2. [PHP Syntax, Variables & Constants](#2-php-syntax-variables--constants)
+1. [Concepts of PHP and Introduction](#1-concepts-of-php-and-introduction)
+2. [PHP Syntax: Variables and Constants](#2-php-syntax-variables-and-constants)
 3. [echo and print](#3-echo-and-print)
 4. [Data Types](#4-data-types)
 5. [Operators](#5-operators)
-6. [Conditional Statements](#6-conditional-statements)
-7. [Arrays & Sorting](#7-arrays--sorting)
-8. [Loops](#8-loops)
-9. [Summary Cheat Sheet](#9-summary-cheat-sheet)
-10. [Exam Practice Questions](#10-exam-practice-questions)
+6. [Conditional Statements (if-else, switch-case)](#6-conditional-statements)
+7. [Arrays](#7-arrays)
+8. [Sorting Arrays](#8-sorting-arrays)
+9. [PHP Loops](#9-php-loops)
+10. [Unit Summary Cheat Sheet](#10-unit-summary-cheat-sheet)
+11. [Exam Practice](#11-exam-practice)
 
 ---
 
 ## Learning Outcomes
 
-- Explain what PHP is and where it runs  
-- Declare variables and constants; use echo/print  
-- Use PHP data types and operators correctly  
+- Explain PHP as an open-source server-side scripting language  
+- Declare variables and constants; output with echo/print  
+- Use data types and operators correctly  
 - Write if-else and switch programs  
 - Create, access, and sort arrays  
-- Use for, while, do-while, and foreach loops  
+- Use while, do-while, for, and foreach loops  
 
 ---
 
-# 1. Introduction to PHP
+# 1. Concepts of PHP and Introduction
 
-**PHP** = **Hypertext Preprocessor** (originally Personal Home Page).
+### In simple words
 
-- Open-source server-side scripting language  
-- Used to build dynamic websites  
-- Code runs on the **server**; browser receives HTML output  
-- Files usually end with `.php`  
-- Can embed PHP inside HTML  
+**PHP** means **Hypertext Preprocessor**. It is a **free, open-source, server-side** scripting language used to make **dynamic websites**. The PHP code runs on the **server**. The browser only receives **HTML**.
 
-### Why PHP?
+### In detail
 
-| Feature | Benefit |
-|---|---|
-| Free & open source | No license cost |
-| Easy syntax | Fast to learn after HTML |
-| Database support | Works with MySQL, MongoDB, etc. |
-| Cross platform | Windows, Linux, macOS |
-| Large community | Tutorials, forums, libraries |
+PHP was first called *Personal Home Page*. Today the official expansion is **PHP: Hypertext Preprocessor** (a recursive name).
 
-### Basic PHP page
+A **static** page never changes (plain HTML). A **dynamic** page can change: show today’s date, greet a logged-in user, or list records from a database. PHP is the language that creates that dynamic HTML.
 
-```php
-<!DOCTYPE html>
-<html>
-<head>
-  <title>First PHP Page</title>
-</head>
-<body>
-  <h1>Welcome</h1>
-  <?php
-    echo "Hello from PHP!";
-  ?>
-</body>
-</html>
+**Where PHP runs**
+
+```
+User Browser  →  Apache (web server)  →  PHP Engine  →  HTML sent back to browser
 ```
 
-### How PHP works (simple flow)
+1. You type `http://localhost/hello.php`  
+2. Apache finds the file and sends it to the PHP interpreter  
+3. PHP executes `<?php ... ?>` blocks  
+4. Only the **result** (HTML/text) goes to the browser  
+5. The visitor **cannot see** your PHP source in “View Source”
 
-1. Browser requests `page.php`  
-2. Web server (Apache/Nginx) sends file to PHP engine  
-3. PHP executes code and produces HTML  
-4. HTML is sent back to browser  
+**Why PHP is important (exam list)**
 
-> Setup tip: Use **XAMPP / WAMP / Laragon**. Put files in `htdocs` and open via `http://localhost/...`
+| Feature | Meaning |
+|---|---|
+| Open source | Free; source code is public |
+| Server-side | Runs on server, not in the browser |
+| Embedded in HTML | Mix PHP and HTML in one file |
+| Database support | MySQL, MongoDB, and others (Unit 3) |
+| Cross-platform | Windows, Linux, macOS |
+| Easy syntax | Similar to C / Java for beginners |
 
----
+**File rule:** PHP files use the `.php` extension.
 
-# 2. PHP Syntax, Variables & Constants
-
-## 2.1 PHP tags
+**PHP tags**
 
 ```php
 <?php
@@ -90,15 +92,75 @@
 ?>
 ```
 
-- Statements end with semicolon `;`  
-- Comments: `//` single line, `/* ... */` multi-line, `#` also single line  
+- Every statement ends with a **semicolon** `;`  
+- Comments: `//` or `#` (one line), `/* ... */` (many lines)
 
-## 2.2 Variables
+### Practice program 1 — First PHP page
 
-- Start with `$`  
-- Name starts with letter or underscore  
-- Case-sensitive (`$Name` ≠ `$name`)  
-- No need to declare type explicitly  
+**File:** `hello.php`
+
+```php
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My First PHP Page</title>
+</head>
+<body>
+  <h1>Welcome to PHP</h1>
+  <?php
+    echo "Hello from PHP!<br>";
+    echo "Today is " . date("d-m-Y");
+  ?>
+</body>
+</html>
+```
+
+**Expected output (in browser):**
+
+```
+Welcome to PHP
+Hello from PHP!
+Today is 23-08-2026
+```
+
+*(Date will be today’s date.)*
+
+> **Exam 2 marks:** PHP is an open-source **server-side** scripting language used to build dynamic web pages. Files end with `.php`.
+
+---
+
+# 2. PHP Syntax: Variables and Constants
+
+## 2.1 Variables
+
+### In simple words
+
+A **variable** is a named box that stores a value. In PHP every variable name starts with **`$`**.
+
+### In detail
+
+**Rules for variable names**
+
+1. Must start with `$`  
+2. Next character must be a **letter** or **underscore** `_` (not a digit)  
+3. Rest can be letters, digits, underscore  
+4. **Case-sensitive:** `$Name` and `$name` are two different variables  
+5. You do **not** write the data type; PHP decides it from the value (loosely typed)
+
+**Valid:** `$name` `$marks1` `$_temp`  
+**Invalid:** `$1name` `$my-name` `name` (missing `$`)
+
+**Variable scope (important)**
+
+| Scope | Meaning |
+|---|---|
+| Local | Declared inside a function; lives only inside that function |
+| Global | Declared outside functions. Inside a function use `global $x` or `$GLOBALS["x"]` |
+| Static | Inside a function, keeps its last value between calls |
+
+### Practice program 2 — Variables
+
+**File:** `variables.php`
 
 ```php
 <?php
@@ -107,89 +169,195 @@ $age = 20;
 $marks = 78.5;
 $isPass = true;
 
-echo $name;   // Asha
-echo $age;    // 20
+echo "Name: $name<br>";
+echo "Age: $age<br>";
+echo "Marks: $marks<br>";
+echo "Pass: ";
+echo $isPass ? "Yes" : "No";
 ?>
 ```
 
-## 2.3 Variable scope (intro)
+**Output:**
 
-| Scope | Meaning |
-|---|---|
-| Local | Inside a function |
-| Global | Outside functions; use `global` or `$GLOBALS` inside function |
-| Static | Keeps value between function calls |
+```
+Name: Asha
+Age: 20
+Marks: 78.5
+Pass: Yes
+```
+
+### Practice program 3 — Global and static
+
+**File:** `scope.php`
 
 ```php
 <?php
-$x = 10; // global
+$college = "ABC Institute"; // global
 
-function show() {
-  global $x;
-  echo $x;
+function showCollege() {
+  global $college;
+  echo "College: $college<br>";
 }
-show();
+
+function counter() {
+  static $count = 0;
+  $count++;
+  echo "Count = $count<br>";
+}
+
+showCollege();
+counter();
+counter();
+counter();
 ?>
 ```
 
-## 2.4 Constants
+**Output:**
 
-Constants do **not** change once defined.
+```
+College: ABC Institute
+Count = 1
+Count = 2
+Count = 3
+```
+
+*(A normal local `$count` would restart at 0 every time. `static` remembers the value.)*
+
+## 2.2 Constants
+
+### In simple words
+
+A **constant** is a name for a value that **never changes** after it is defined. Constants do **not** use `$`.
+
+### In detail
+
+Two common ways:
+
+```php
+define("COLLEGE", "ABC Institute");  // function style
+const YEAR = 2026;                   // const keyword
+```
+
+| Point | Variable | Constant |
+|---|---|---|
+| Starts with `$` | Yes | No |
+| Can change later | Yes | No |
+| Naming | `$marks` | Often `UPPERCASE` |
+| Scope | Local / global | Global (from the point it is defined) |
+
+`define()` can be used inside conditions. `const` is usually at the top level of a file/class.
+
+### Practice program 4 — Constants
+
+**File:** `constants.php`
 
 ```php
 <?php
 define("COLLEGE", "ABC Institute");
 const YEAR = 2026;
 
-echo COLLEGE;
-echo YEAR;
+echo "Welcome to " . COLLEGE . "<br>";
+echo "Academic Year: " . YEAR;
+
+// COLLEGE = "XYZ";  // ERROR — cannot change a constant
 ?>
 ```
 
-| Point | Variable | Constant |
-|---|---|---|
-| Starts with `$` | Yes | No |
-| Can change | Yes | No |
-| Case | Usually lower/camel | Often UPPERCASE |
+**Output:**
+
+```
+Welcome to ABC Institute
+Academic Year: 2026
+```
 
 ---
 
 # 3. echo and print
 
-Both output text. Small differences:
+### In simple words
+
+Both **echo** and **print** send text to the browser. In exams they are treated as almost the same. Small differences exist.
+
+### In detail
 
 | Feature | echo | print |
 |---|---|---|
-| Returns value | No | Returns 1 |
-| Multiple args | Yes (`echo a, b`) | No |
+| Purpose | Output text | Output text |
+| Returns a value | No | Returns `1` |
+| Multiple arguments | Yes: `echo $a, $b;` | No: only one argument |
 | Speed | Slightly faster | Slightly slower |
+
+**Quotes matter**
+
+- **Double quotes** `"..."` → variables inside are replaced (`$name` becomes Asha)  
+- **Single quotes** `'...'` → `$name` is printed as the characters `$name`
+
+### Practice program 5 — echo vs print
+
+**File:** `echo_print.php`
 
 ```php
 <?php
-echo "Hello World";
-echo "Hello", " ", "PHP";
-print "Welcome";
-
 $name = "Ravi";
-echo "Name is $name";     // string interpolation with double quotes
-echo 'Name is $name';     // prints literally $name
+
+echo "Hello World<br>";
+echo "Hello", " ", "PHP", "<br>";
+print "Welcome<br>";
+
+echo "Name is $name<br>";     // Name is Ravi
+echo 'Name is $name<br>';     // Name is $name
+
+$x = print "OK<br>";
+echo "print returned: $x";
 ?>
 ```
+
+**Output:**
+
+```
+Hello World
+Hello PHP
+Welcome
+Name is Ravi
+Name is $name
+OK
+print returned: 1
+```
+
+> **Exam:** echo can take many parameters and is slightly faster. print always returns 1, so it can be used in expressions.
 
 ---
 
 # 4. Data Types
 
-| Type | Example | Description |
+### In simple words
+
+A **data type** tells PHP what kind of value is stored: text, whole number, decimal, true/false, list, object, or empty.
+
+### In detail
+
+PHP is **loosely typed**: the type can change when you assign a new value.
+
+| Type | Example | Meaning |
 |---|---|---|
 | String | `"Hello"` | Text |
 | Integer | `25` | Whole number |
-| Float / Double | `12.5` | Decimal |
-| Boolean | `true` / `false` | Logical |
-| Array | `array(1,2,3)` | Collection |
-| Object | class instance | OOP |
+| Float / Double | `12.5` | Decimal number |
+| Boolean | `true` / `false` | Yes / No |
+| Array | `[1, 2, 3]` | Collection of values |
+| Object | instance of a class | OOP (Unit 2) |
 | NULL | `null` | No value |
-| Resource | DB connection | External resource handle |
+| Resource | DB connection | Link to an external resource |
+
+Useful functions:
+
+- `var_dump($x)` — type **and** value (best for lab/debug)  
+- `gettype($x)` — only the type name  
+- `(int)`, `(float)`, `(string)`, `(bool)` — **type casting**
+
+### Practice program 6 — Data types and casting
+
+**File:** `datatypes.php`
 
 ```php
 <?php
@@ -199,89 +367,184 @@ $c = 10.5;
 $d = true;
 $e = null;
 
-var_dump($a); // string(3) "PHP"
-var_dump($b); // int(10)
-echo gettype($c); // double
+echo "<pre>";
+var_dump($a);
+var_dump($b);
+var_dump($c);
+var_dump($d);
+var_dump($e);
+echo "</pre>";
+
+echo "gettype of \$c = " . gettype($c) . "<br>";
+
+$x = "15";
+$y = (int)$x;
+echo "Cast string '15' to int: ";
+var_dump($y);
 ?>
 ```
 
-### Type casting
+**Output (shape):**
 
-```php
-<?php
-$x = "15";
-$y = (int)$x;      // 15
-$z = (float)"3.2"; // 3.2
-$s = (string)100;  // "100"
-?>
+```
+string(3) "PHP"
+int(10)
+float(10.5)
+bool(true)
+NULL
+gettype of $c = double
+Cast string '15' to int: int(15)
 ```
 
 ---
 
 # 5. Operators
 
+### In simple words
+
+An **operator** is a symbol that performs an action: add numbers, compare values, join strings, or combine true/false conditions.
+
+### In detail
+
 ## 5.1 Arithmetic
 
 | Operator | Meaning | Example |
 |---|---|---|
-| `+` | Add | `5+2 → 7` |
-| `-` | Subtract | `5-2 → 3` |
-| `*` | Multiply | `5*2 → 10` |
-| `/` | Divide | `5/2 → 2.5` |
-| `%` | Modulus | `5%2 → 1` |
-| `**` | Exponent | `2**3 → 8` |
+| `+` | Add | `5+2` → 7 |
+| `-` | Subtract | `5-2` → 3 |
+| `*` | Multiply | `5*2` → 10 |
+| `/` | Divide | `5/2` → 2.5 |
+| `%` | Remainder (modulus) | `5%2` → 1 |
+| `**` | Power | `2**3` → 8 |
 
 ## 5.2 Assignment
 
-`$a = 10;` · `$a += 5;` · `$a -= 2;` · `$a *= 3;` · `$a /= 2;` · `$a %= 3;`
+`$a = 10;`  
+`$a += 5;` same as `$a = $a + 5;`  
+Also: `-=` `*=` `/=` `%=` `.=` (string append)
 
-## 5.3 Comparison
+## 5.3 Comparison (very important for exams)
 
 | Operator | Meaning |
 |---|---|
-| `==` | Equal value |
-| `===` | Equal value **and** type |
-| `!=` / `<>` | Not equal |
+| `==` | Equal **value** (type may differ) |
+| `===` | Equal value **and** type (identical) |
+| `!=` or `<>` | Not equal value |
 | `!==` | Not identical |
-| `>` `<` `>=` `<=` | Relational |
-| `<=>` | Spaceship (−1, 0, 1) |
+| `>` `<` `>=` `<=` | Greater / less |
+| `<=>` | Spaceship: −1, 0, or 1 |
 
-```php
-<?php
-var_dump(5 == "5");   // true
-var_dump(5 === "5");  // false
-?>
-```
+**Classic trap:** `"5" == 5` is **true**, but `"5" === 5` is **false**.
 
 ## 5.4 Logical
 
 | Operator | Meaning |
 |---|---|
-| `and` / `&&` | Both true |
-| `or` / `\|\|` | At least one true |
+| `&&` / `and` | Both true |
+| `\|\|` / `or` | At least one true |
 | `xor` | One true, not both |
-| `!` | NOT |
+| `!` | NOT (reverse true/false) |
 
-## 5.5 String & Increment
+`&&` is evaluated before `and` (precedence). For exams, `&&` and `||` are enough.
+
+## 5.5 String and increment
+
+- `.` concatenates (joins) strings  
+- `.=` appends to a string  
+- `++$i` pre-increment (add 1 first, then use)  
+- `$i++` post-increment (use first, then add 1)
+
+### Practice program 7 — Operators
+
+**File:** `operators.php`
 
 ```php
 <?php
+echo "5 + 2 = " . (5 + 2) . "<br>";
+echo "5 % 2 = " . (5 % 2) . "<br>";
+echo "2 ** 3 = " . (2 ** 3) . "<br>";
+
+echo "<br>== vs ===<br>";
+var_dump(5 == "5");   // true
+echo "<br>";
+var_dump(5 === "5");  // false
+
+echo "<br><br>String join: ";
 $a = "Hello";
 $b = "PHP";
-echo $a . " " . $b; // concatenation
-$a .= "!";          // Hello!
+echo $a . " " . $b;
 
+echo "<br>Increment:<br>";
 $i = 5;
-echo ++$i; // 6 pre-increment
-echo $i++; // 6 then becomes 7
+echo "++i first: " . (++$i) . "<br>"; // 6
+echo "i++ next: " . ($i++) . "<br>";  // 6, then i becomes 7
+echo "i now: $i";
 ?>
+```
+
+**Output:**
+
+```
+5 + 2 = 7
+5 % 2 = 1
+2 ** 3 = 8
+
+== vs ===
+bool(true)
+bool(false)
+
+String join: Hello PHP
+Increment:
+++i first: 6
+i++ next: 6
+i now: 7
 ```
 
 ---
 
 # 6. Conditional Statements
 
-## 6.1 if / else / elseif
+### In simple words
+
+Conditions let the program **choose a path**: if marks are high, print Distinction; otherwise print Fail. **switch** is used when one variable is compared with many fixed values.
+
+### In detail
+
+## 6.1 if / elseif / else
+
+```
+if (condition1)
+    statements
+elseif (condition2)
+    statements
+else
+    statements
+```
+
+- The first true condition runs; the rest are skipped  
+- Braces `{ }` are required when there is more than one statement (always use them in lab)
+
+**Ternary (short if):**  
+`$status = ($age >= 18) ? "Adult" : "Minor";`
+
+## 6.2 switch-case
+
+Use when you match **one expression** against many cases (day number, menu choice, grade letter).
+
+- `break;` stops the switch. Without `break`, execution **falls through** to the next case  
+- `default:` runs if no case matches
+
+**if-else vs switch (exam)**
+
+| Point | if-else | switch |
+|---|---|---|
+| Best for | Ranges (`marks >= 60`) | Exact values (`$day == 3`) |
+| Conditions | Any true/false expression | Equality with cases |
+| Fall-through | No | Yes, if `break` is missing |
+
+### Practice program 8 — Grade using if-else
+
+**File:** `grade.php`
 
 ```php
 <?php
@@ -299,17 +562,11 @@ if ($marks >= 75) {
 ?>
 ```
 
-## 6.2 Ternary operator
+**Output:** `First Class`
 
-```php
-<?php
-$age = 18;
-$status = ($age >= 18) ? "Adult" : "Minor";
-echo $status;
-?>
-```
+### Practice program 9 — Day name using switch
 
-## 6.3 switch-case
+**File:** `switch_day.php`
 
 ```php
 <?php
@@ -325,188 +582,417 @@ switch ($day) {
   case 3:
     echo "Wednesday";
     break;
+  case 4:
+    echo "Thursday";
+    break;
+  case 5:
+    echo "Friday";
+    break;
+  case 6:
+    echo "Saturday";
+    break;
+  case 7:
+    echo "Sunday";
+    break;
   default:
-    echo "Invalid day";
+    echo "Invalid day (use 1 to 7)";
 }
 ?>
 ```
 
-> Always use `break;` unless you want fall-through.
+**Output:** `Wednesday`
 
----
+### Practice program 10 — Simple calculator (switch)
 
-# 7. Arrays & Sorting
-
-## 7.1 Indexed array
+**File:** `calculator.php`
 
 ```php
 <?php
-$fruits = array("Apple", "Mango", "Banana");
-// or
-$fruits = ["Apple", "Mango", "Banana"];
+$a = 20;
+$b = 4;
+$op = "/";
 
-echo $fruits[0]; // Apple
-$fruits[3] = "Orange";
-echo count($fruits); // 4
+switch ($op) {
+  case "+":
+    echo "$a + $b = " . ($a + $b);
+    break;
+  case "-":
+    echo "$a - $b = " . ($a - $b);
+    break;
+  case "*":
+    echo "$a * $b = " . ($a * $b);
+    break;
+  case "/":
+    if ($b == 0) {
+      echo "Cannot divide by zero";
+    } else {
+      echo "$a / $b = " . ($a / $b);
+    }
+    break;
+  default:
+    echo "Unknown operator";
+}
 ?>
 ```
 
-## 7.2 Associative array
+**Output:** `20 / 4 = 5`
+
+---
+
+# 7. Arrays
+
+### In simple words
+
+An **array** stores **many values** in one variable. You can number them (0, 1, 2…) or name them (`"name" => "Neha"`).
+
+### In detail
+
+PHP has three common array styles:
+
+## 7.1 Indexed array
+
+Keys are numbers starting at **0**.
 
 ```php
-<?php
+$fruits = array("Apple", "Mango", "Banana");
+$fruits = ["Apple", "Mango", "Banana"];  // short syntax
+```
+
+- `$fruits[0]` is Apple  
+- `count($fruits)` gives the length  
+
+## 7.2 Associative array
+
+Keys are **names** (strings).
+
+```php
 $student = [
   "name" => "Neha",
   "course" => "BCA",
   "marks" => 88
 ];
-
 echo $student["name"]; // Neha
-?>
 ```
+
+This is like a small table: field → value. Very useful for student records, forms, and database rows.
 
 ## 7.3 Multidimensional array
 
+An array **inside** an array (rows and columns).
+
 ```php
-<?php
 $marks = [
   ["Asha", 78],
   ["Ravi", 66],
   ["Neha", 88]
 ];
-
 echo $marks[2][0]; // Neha
-?>
 ```
 
-## 7.4 Sorting arrays
+### Practice program 11 — Three types of arrays
 
-| Function | Purpose |
-|---|---|
-| `sort()` | Ascending (indexed) |
-| `rsort()` | Descending (indexed) |
-| `asort()` | Ascending by **value** (keeps keys) |
-| `arsort()` | Descending by value |
-| `ksort()` | Ascending by **key** |
-| `krsort()` | Descending by key |
+**File:** `arrays.php`
 
 ```php
 <?php
-$nums = [30, 10, 20];
-sort($nums);   // 10, 20, 30
-rsort($nums);  // 30, 20, 10
+echo "<h3>Indexed</h3>";
+$fruits = ["Apple", "Mango", "Banana"];
+$fruits[3] = "Orange";
+echo "First fruit: " . $fruits[0] . "<br>";
+echo "Total: " . count($fruits) . "<br>";
 
-$age = ["Asha" => 20, "Ravi" => 22, "Neha" => 19];
-asort($age);   // Neha, Asha, Ravi
-ksort($age);   // Asha, Neha, Ravi
+echo "<h3>Associative</h3>";
+$student = ["name" => "Neha", "course" => "BCA", "marks" => 88];
+echo $student["name"] . " studies " . $student["course"]
+     . " and scored " . $student["marks"] . "<br>";
+
+echo "<h3>Multidimensional</h3>";
+$class = [
+  ["Asha", 78],
+  ["Ravi", 66],
+  ["Neha", 88]
+];
+echo $class[2][0] . " has marks " . $class[2][1];
 ?>
+```
+
+**Output:**
+
+```
+Indexed
+First fruit: Apple
+Total: 4
+
+Associative
+Neha studies BCA and scored 88
+
+Multidimensional
+Neha has marks 88
 ```
 
 ---
 
-# 8. Loops
+# 8. Sorting Arrays
 
-## 8.1 while
+### In simple words
+
+**Sorting** means arranging values in order: small to big, or A to Z. PHP has built-in sort functions. Some keep the **keys**; some reset keys to 0, 1, 2…
+
+### In detail
+
+| Function | What it sorts | Keys |
+|---|---|---|
+| `sort()` | Values ascending (indexed style) | Keys re-numbered |
+| `rsort()` | Values descending | Keys re-numbered |
+| `asort()` | Values ascending | **Keys kept** (associative) |
+| `arsort()` | Values descending | Keys kept |
+| `ksort()` | **Keys** ascending | — |
+| `krsort()` | **Keys** descending | — |
+
+**Memory trick**
+
+- `a` in `asort` → sort by **value**, keep association  
+- `k` in `ksort` → sort by **key**
+
+All of these sort **in place** (they change the original array). They return true/false, not a new array.
+
+### Practice program 12 — Sorting
+
+**File:** `sort_arrays.php`
 
 ```php
 <?php
+echo "<h3>sort / rsort on numbers</h3>";
+$nums = [30, 10, 20];
+sort($nums);
+echo "Ascending: " . implode(", ", $nums) . "<br>";
+rsort($nums);
+echo "Descending: " . implode(", ", $nums) . "<br>";
+
+echo "<h3>asort / ksort on student ages</h3>";
+$age = ["Asha" => 20, "Ravi" => 22, "Neha" => 19];
+
+asort($age);
+echo "By age (value):<br>";
+foreach ($age as $n => $a) {
+  echo "$n = $a<br>";
+}
+
+ksort($age);
+echo "<br>By name (key):<br>";
+foreach ($age as $n => $a) {
+  echo "$n = $a<br>";
+}
+?>
+```
+
+**Output:**
+
+```
+sort / rsort on numbers
+Ascending: 10, 20, 30
+Descending: 30, 20, 10
+
+asort / ksort on student ages
+By age (value):
+Neha = 19
+Asha = 20
+Ravi = 22
+
+By name (key):
+Asha = 20
+Neha = 19
+Ravi = 22
+```
+
+---
+
+# 9. PHP Loops
+
+### In simple words
+
+A **loop** repeats a block of code. Use **for** when you know how many times. Use **while** when you wait for a condition. Use **foreach** for arrays.
+
+### In detail
+
+## 9.1 while
+
+Checks the condition **first**. If false at the start, the body **never** runs.
+
+```
+initialize
+while (condition) {
+  body
+  update
+}
+```
+
+## 9.2 do-while
+
+Runs the body **at least once**, then checks the condition.
+
+Exam line: **do-while executes at least once; while may execute zero times.**
+
+## 9.3 for
+
+Three parts in one line: start ; condition ; update.
+
+```
+for ($i = 1; $i <= 5; $i++) { ... }
+```
+
+## 9.4 foreach
+
+Best loop for arrays.
+
+```php
+foreach ($arr as $value) { }
+foreach ($arr as $key => $value) { }
+```
+
+## 9.5 break and continue
+
+- `continue` — skip this round, go to the next  
+- `break` — leave the loop completely  
+
+### Practice program 13 — All four loops
+
+**File:** `loops.php`
+
+```php
+<?php
+echo "while: ";
 $i = 1;
 while ($i <= 5) {
   echo $i . " ";
   $i++;
 }
-?>
-```
 
-## 8.2 do-while
-
-```php
-<?php
+echo "<br>do-while: ";
 $i = 1;
 do {
   echo $i . " ";
   $i++;
 } while ($i <= 5);
-?>
-```
 
-> `do-while` runs **at least once**.
-
-## 8.3 for
-
-```php
-<?php
+echo "<br>for: ";
 for ($i = 1; $i <= 5; $i++) {
   echo $i . " ";
 }
-?>
-```
 
-## 8.4 foreach (best for arrays)
-
-```php
-<?php
+echo "<br>foreach: ";
 $colors = ["Red", "Green", "Blue"];
 foreach ($colors as $c) {
-  echo $c . "<br>";
-}
-
-$student = ["name" => "Amit", "city" => "Surat"];
-foreach ($student as $key => $value) {
-  echo "$key : $value<br>";
+  echo $c . " ";
 }
 ?>
 ```
 
-## 8.5 break and continue
+**Output:**
+
+```
+while: 1 2 3 4 5
+do-while: 1 2 3 4 5
+for: 1 2 3 4 5
+foreach: Red Green Blue
+```
+
+### Practice program 14 — Multiplication table
+
+**File:** `table.php`
 
 ```php
 <?php
+$n = 7;
+echo "<h3>Table of $n</h3>";
 for ($i = 1; $i <= 10; $i++) {
-  if ($i == 3) continue; // skip 3
-  if ($i == 8) break;    // stop at 8
-  echo $i . " ";
+  echo "$n x $i = " . ($n * $i) . "<br>";
 }
 ?>
 ```
 
+**Output:**
+
+```
+Table of 7
+7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70
+```
+
+### Practice program 15 — foreach on associative array + break/continue
+
+**File:** `foreach_marks.php`
+
+```php
+<?php
+$marks = ["Asha" => 78, "Ravi" => 35, "Neha" => 88, "Amit" => 55];
+
+foreach ($marks as $name => $m) {
+  if ($name == "Ravi") {
+    continue; // skip Ravi
+  }
+  echo "$name : $m<br>";
+  if ($m >= 85) {
+    echo "(High scorer found — stop listing)<br>";
+    break;
+  }
+}
+?>
+```
+
+**Output:**
+
+```
+Asha : 78
+Neha : 88
+(High scorer found — stop listing)
+```
+
 ---
 
-# 9. Summary Cheat Sheet
+# 10. Unit Summary Cheat Sheet
 
-| Topic | Key Point |
+| Topic | Remember this |
 |---|---|
-| PHP tags | `<?php ... ?>` |
-| Variable | `$name` |
-| Constant | `define("X", 1)` or `const X = 1` |
-| Output | `echo` / `print` |
-| Equal vs identical | `==` vs `===` |
-| Conditions | `if`, `elseif`, `else`, `switch` |
+| PHP | Open-source **server-side** scripting; `.php` |
+| Tags | `<?php ... ?>` ; statements end with `;` |
+| Variable | `$name` ; case-sensitive ; loosely typed |
+| Constant | `define("X", 1)` or `const X = 1` ; no `$` |
+| echo / print | Both output; print returns 1 |
+| `==` vs `===` | Value vs value+type |
+| if / switch | Ranges vs exact cases; use `break` in switch |
 | Arrays | Indexed, Associative, Multi |
 | Sort | `sort`, `rsort`, `asort`, `ksort` |
-| Loops | `while`, `do-while`, `for`, `foreach` |
+| Loops | while, do-while (at least once), for, foreach |
 
 ---
 
-# 10. Exam Practice Questions
+# 11. Exam Practice
 
-## Short answers
+## Short answers (2 marks)
+
 1. What is PHP? Is it client-side or server-side?  
 2. Difference between `echo` and `print`.  
 3. Difference between `==` and `===`.  
 4. Difference between variable and constant.  
 5. List PHP data types.  
 6. Difference between `while` and `do-while`.  
-7. What is an associative array?  
+7. What is an associative array? Give one example.  
+8. Difference between `sort()` and `asort()`.  
 
-## Programs
-1. Find largest of three numbers using if-else.  
-2. Print multiplication table of a number using for loop.  
-3. Store 5 student names in an array and display using foreach.  
-4. Sort an associative array of marks ascending by value.  
-5. Use switch to print day name from number 1–7.  
+## Programs (write full code)
+
+1. Largest of three numbers using if-else.  
+2. Print multiplication table of a number using for.  
+3. Store 5 student names in an array; display using foreach.  
+4. Associative array of marks; sort ascending by value (`asort`) and display.  
+5. switch: print day name for number 1–7.  
+6. Simple calculator using switch (`+ − * /`).  
 
 ## Predict output
+
 ```php
 <?php
 $a = "5";
@@ -515,6 +1001,8 @@ var_dump($a == $b);
 var_dump($a === $b);
 ?>
 ```
+
+**Answer:** `bool(true)` then `bool(false)` — same value, different types.
 
 ---
 

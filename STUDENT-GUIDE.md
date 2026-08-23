@@ -68,6 +68,7 @@ Introduction to Programming Using C/
 | Python + SQLite | Python 3, sqlite3, pandas, matplotlib |
 | Web Designing-I | Browser + VS Code / Notepad++ |
 | Android / MAD | Android Studio |
+| Web Framework (PHP + Flask) | XAMPP (Apache + PHP + MySQL), Python 3, Flask (`pip install flask`) |
 
 ---
 

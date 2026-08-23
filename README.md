@@ -49,7 +49,7 @@ cd BCA-BSC-IT-Notes
 
 | Course Code | Subject | Folder | Type |
 |---|---|---|---|
-| 006301503 | Fundamentals of Web Framework and Services | [Fundamentals of Web Framework and Services](./Fundamentals%20of%20Web%20Framework%20and%20Services/) | Major |
+| 006302503 | Fundamentals of Web Framework and Services | [Fundamentals of Web Framework and Services](./Fundamentals%20of%20Web%20Framework%20and%20Services/) | Major |
 | 006301507 | Operating System | [Operating System](./Operating%20System/) | Minor |
 | 006301509 | Network Technology | [Network Technology](./Network%20Technology/) | Minor |
 
