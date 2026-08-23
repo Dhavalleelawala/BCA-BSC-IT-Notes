@@ -45,6 +45,14 @@ cd BCA-BSC-IT-Notes
 | — | Software Engineering | [Software Engineering](./Software%20Engineering/) | — |
 | — | Testing and Its Application | [Testing and Its Application](./Testing%20and%20Its%20Application/) | — |
 
+## Semester 5 — Subjects
+
+| Course Code | Subject | Folder | Type |
+|---|---|---|---|
+| 006301503 | Fundamentals of Web Framework and Services | [Fundamentals of Web Framework and Services](./Fundamentals%20of%20Web%20Framework%20and%20Services/) | Major |
+| 006301507 | Operating System | [Operating System](./Operating%20System/) | Minor |
+| 006301509 | Network Technology | [Network Technology](./Network%20Technology/) | Minor |
+
 ---
 
 ## What each subject folder contains
@@ -87,6 +95,27 @@ cd BCA-BSC-IT-Notes
 - **Text:** HTML & CSS: The Complete Reference — Thomas Powell (McGraw Hill)  
 - **Text:** HTML Unleashed — Darnell Rick  
 - **Ref:** HTML, XHTML, and CSS Bible — Steven M. Schafer (Wiley)
+
+### Fundamentals of Web Framework and Services
+- **Text:** Core PHP Programming — Leon Atkinson (Pearson)  
+- **Text:** The Complete Reference PHP — Steven Holzner (McGraw Hill)  
+- **Ref:** PHP 5.0 and MySQL Bible — Converse, Park, Morgan (Wiley)  
+- **Ref:** PHP and MongoDB Web Development Beginner's Guide — Rubayeet Islam (Packt)  
+- **Web:** [W3Schools PHP](https://www.w3schools.com/php/) · [Flask Docs](https://flask.palletsprojects.com/)
+
+### Operating System
+- **Text:** Operating System Concepts — James Peterson (McGraw Hill)  
+- **Text:** Operating System — Stallings (PHI)  
+- **Ref:** Operating System Principles — Silberschatz, Galvin (Wiley)  
+- **Ref:** Operating Systems — A. S. Godbole (Tata McGraw Hill)  
+- **Web:** [TutorialsPoint OS](https://www.tutorialspoint.com/operating_system/index.htm) · [JavaTpoint OS](https://www.javatpoint.com/operating-system)
+
+### Network Technology
+- **Text:** Networking Complete – 3rd Edition (BPB)  
+- **Text:** Networking Essentials Study — MCSE (Tata McGraw Hill)  
+- **Ref:** Computer Networks — A. S. Tanenbaum (PHI)  
+- **Ref:** Data Communication & Networking — B. A. Forouzan (TMH)  
+- **Web:** [JavaTpoint CN](https://www.javatpoint.com/computer-network-tutorial) · [GeeksforGeeks CN](https://www.geeksforgeeks.org/computer-network-tutorials/)
 
 ---
 
