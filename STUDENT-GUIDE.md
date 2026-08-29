@@ -23,7 +23,7 @@ GitHub → green **Code** button → **Download ZIP** → extract folder.
 Example for C programming:
 
 ```
-Introduction to Programming Using C/
+Semester 1/Introduction to Programming Using C/
   00-INDEX-README.md   ← open this first
   Unit1-...
   Unit2-...
@@ -69,6 +69,8 @@ Introduction to Programming Using C/
 | Web Designing-I | Browser + VS Code / Notepad++ |
 | Android / MAD | Android Studio |
 | Web Framework (PHP + Flask) | XAMPP (Apache + PHP + MySQL), Python 3, Flask (`pip install flask`) |
+| ASP.NET | Visual Studio 2022 Community, .NET Framework 4.8 Web Forms, SQL Server LocalDB / Express |
+| Unix / Shell | Linux lab PC, Ubuntu (WSL), or Git Bash; terminal + a text editor (`nano` / VS Code) |
 
 ---
 
