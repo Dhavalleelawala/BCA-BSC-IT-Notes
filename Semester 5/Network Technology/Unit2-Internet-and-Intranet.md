@@ -241,6 +241,23 @@ Large organisations split the intranet into **zones**: student VLAN, staff VLAN,
 
 The **Internet** connects independent networks across the world using public IP routing and DNS. An **Intranet** uses the same protocols **inside** a company so staff can share web apps and files, but a firewall and login system keep outsiders out. A user may use **both** in one day: ERP on the intranet, then Google on the Internet, through the same PC.
 
+## 2.7 Services commonly hosted on an Intranet
+
+| Service | What staff/students do |
+|---|---|
+| Internal website / wiki | Read policies, notices, SOPs |
+| File server / NAS | Share assignments, department folders |
+| Mail server | Official email (`@college.edu`) |
+| Directory (AD / LDAP) | One login for PC + Wi-Fi + ERP |
+| Print server | Queue jobs to lab printers |
+| ERP / LMS | Attendance, marks, Moodle-like courses |
+
+**Design rule:** guest Wi-Fi should reach the **Internet**, not the **marks database**. That is intranet **segmentation** (VLANs + firewall).
+
+## 2.8 VPN in one exam paragraph
+
+**VPN (Virtual Private Network)** creates an **encrypted tunnel** over the public Internet so a home laptop behaves as if it were on the campus LAN. It is how intranet services stay **private** while staff work remotely. VPN uses the Internet as a **pipe**, not as an open door to internal servers.
+
 ---
 
 # 3. Network Devices
@@ -463,6 +480,25 @@ Data travels as **light** in a glass (or plastic) core, not as electricity.
 | UTP | 1–10 Gbps | ~100 m |
 | Coaxial | Mbps–Gbps depending on plant | Hundreds of m (system-dependent) |
 | Fibre | Gbps–Tbps (backbone) | km to very long haul |
+
+## 4.6 UTP colour codes (lab / extra marks)
+
+Ethernet uses **T568A** or **T568B** pinouts. A **straight-through** cable uses the **same** standard on both ends (PC to switch). A **crossover** used opposite standards (older PC-to-PC). For exams: “Twisted pairs reduce crosstalk; RJ-45 has 8 pins; keep the same wiring standard at both ends unless making a crossover.”
+
+## 4.7 Fibre vs copper — when lightning and earth loops matter
+
+Fibre carries **light**, not current, so it **electrically isolates** two buildings. Campus designers prefer fibre between blocks to avoid **ground potential** differences and to survive **lightning** better than a long copper run. Mention this if the question is “why fibre between buildings?”
+
+## 4.8 Wireless as a medium (not a cable, but compared)
+
+| Point | UTP | Wi-Fi |
+|---|---|---|
+| Mobility | None | High |
+| Interference | Low indoors | Neighbour APs, microwave |
+| Security | Need physical jack | Need WPA2/WPA3 |
+| Speed | Often higher and more stable | Shared radio |
+
+Cables still matter: APs are usually fed by **UTP with PoE**.
 
 ---
 

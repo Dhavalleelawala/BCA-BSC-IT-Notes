@@ -128,6 +128,33 @@ Without a layered model, “the Internet is down” is too vague to fix.
 
 Each layer **adds a header** (Data Link also a trailer) when sending, and **removes** it when receiving. Details in Topic 3.
 
+## 1.7 Peer-to-peer communication between layers
+
+Layer *n* on the sender talks **logically** to layer *n* on the receiver (same language). Physically, data only moves down to Layer 1, across the wire, then up again.
+
+```
+App     <---------------- logical ---------------->     App
+Trans   <---------------- logical ---------------->     Trans
+Net     <---------------- logical ---------------->     Net
+Link    <---------------- logical ---------------->     Link
+Phys    ================= bits on media ==============  Phys
+```
+
+This is why you can say “TCP on both ends agrees the port numbers” even though bits only exist on the cable.
+
+## 1.8 Devices mapped to OSI (exam favourite)
+
+| Device | Main layer | Why |
+|---|---|---|
+| Hub / repeater | 1 | Copies bits; no addresses |
+| Switch / bridge | 2 | MAC / frames |
+| Router | 3 | IP / packets |
+| Firewall | 3–4 (or 7 if proxy) | IP, ports, sometimes apps |
+| Gateway | Various | May translate protocols |
+| Host (PC) | 1–7 | Full stack |
+
+**CO1 configuration example:** setting an IP is Layer 3; plugging a cable is Layer 1; choosing HTTPS is Layer 7 (with TLS near 6).
+
 ---
 
 # 2. TCP/IP Model
@@ -179,6 +206,35 @@ OSI 2-1       →  TCP/IP Network Access
 ## 2.5 Why both are taught
 
 You **configure** Windows/Linux with TCP/IP (IP, mask, gateway, DNS). You **explain** “switch vs router” using OSI layers 2 and 3. Both languages appear in papers.
+
+## 2.6 TCP three-way handshake (short)
+
+TCP is **connection-oriented**. Before data:
+
+1. Client → Server: **SYN** (I want to connect)  
+2. Server → Client: **SYN-ACK**  
+3. Client → Server: **ACK**  
+
+Then data flows. To end: **FIN** / **ACK** exchange (or **RST** to abort). UDP has **no** handshake — just send.
+
+If a firewall blocks port 80, the SYN never completes and the website “hangs”. That is Layer 4 policy on a Layer 3/4 device.
+
+## 2.7 Port numbers (application identity)
+
+IP finds the **host**. The **port** finds the **program** on that host.
+
+| Port | Service |
+|---|---|
+| 20 / 21 | FTP |
+| 22 | SSH (not syllabus, but replaces Telnet) |
+| 23 | Telnet |
+| 25 / 587 | SMTP |
+| 53 | DNS |
+| 80 | HTTP |
+| 110 | POP3 |
+| 443 | HTTPS |
+
+Ports 0–1023 are **well-known**. A browser uses a random **ephemeral** source port.
 
 ---
 
@@ -434,6 +490,27 @@ If SMTP fails, the message is not delivered. If POP fails, the message may still
 | Port | 25 / 587 | 110 / 995 |
 | Who uses it | Clients (send) and servers | Mail clients (read) |
 
+## 5.6 Email addresses and DNS MX (CO4 extra)
+
+An address `bob@college.edu` has:
+
+- **Local part:** `bob` (mailbox name)  
+- **Domain:** `college.edu` (where to deliver)
+
+The sending server does **not** guess Bob’s IP. It queries DNS for **MX (Mail Exchanger)** records of `college.edu`, then SMTP-connects to that mail host. If MX is missing, some servers try the domain’s A record (less ideal).
+
+**Spam note (one line):** open SMTP relays are abused; modern servers require **login (SMTP AUTH)** on port 587.
+
+## 5.7 POP3 vs IMAP (if the paper asks “how do we read mail?”)
+
+| POP3 (syllabus) | IMAP (extra) |
+|---|---|
+| Download to one PC | Keep on server; many devices |
+| Often deletes server copy | Folders stay in sync |
+| Simple, less server disk | Needs more server storage |
+
+For **CO4**, stress: **SMTP sends, POP receives.** Draw the three-box diagram (client → sender server → receiver server → client).
+
 ---
 
 # 6. IP Address Concepts
@@ -500,6 +577,31 @@ To put a PC on a network you need:
 DHCP can fill all four automatically.
 
 **Quick test:** ping loopback → ping gateway → ping public IP → ping a domain name (tests DNS).
+
+## 6.7 Worked example (Class C LAN)
+
+Office uses `192.168.10.0` with mask `255.255.255.0` (`/24`).
+
+| Item | Example value |
+|---|---|
+| Network address | `192.168.10.0` |
+| Usable hosts | `192.168.10.1` – `192.168.10.254` |
+| Broadcast | `192.168.10.255` |
+| Gateway (router) | `192.168.10.1` |
+| PC | `192.168.10.25` |
+| DNS | `192.168.10.1` or `8.8.8.8` |
+
+Two PCs with IPs `192.168.10.25` and `192.168.11.25` and mask `/24` are on **different networks** — they need a **router** to talk. Same mask `255.255.0.0` would put them on one bigger network (design choice).
+
+## 6.8 Static vs DHCP addressing
+
+| Static | DHCP |
+|---|---|
+| Typed by admin; does not change | Automatic lease |
+| Good for servers, printers, gateway | Good for student laptops |
+| Risk of duplicate IP if two people type the same | Server tracks leases |
+
+**Duplicate IP** causes “IP conflict” — one or both PCs lose reliable access. Troubleshooting: check static overlap with DHCP pool.
 
 ---
 

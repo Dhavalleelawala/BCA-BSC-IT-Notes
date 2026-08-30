@@ -31,6 +31,8 @@ Semester 5/Network Technology/
 
 ## Syllabus & Unit Index
 
+Each **unit** is exam-note depth (**~8–10 printed pages**). Each **major topic** is a **2–3 page** explanation.
+
 | Document | File | Hours | Weight |
 |---|---|---|---|
 | **Full Syllabus** | [`00-Course-Syllabus.md`](./00-Course-Syllabus.md) | — | — |
@@ -41,6 +43,16 @@ Semester 5/Network Technology/
 | Unit 5 — Network Security | [`Unit5-Network-Security.md`](./Unit5-Network-Security.md) | 12 | 20% |
 | Home Assignments | [`Home-Assignments.md`](./Home-Assignments.md) | — | CA 30 |
 | Practice Exam | [`Practice-Exam-Full-Paper.md`](./Practice-Exam-Full-Paper.md) | — | Full exam |
+
+### Topics inside each unit
+
+| Unit | Major topics (2–3 pages each) |
+|---|---|
+| **1** | Basics of network · LAN/MAN/WAN · Topologies (Bus, Ring, Star, Mesh, Tree) · Internet, Intranet, Unicast, Broadcast, Multicast |
+| **2** | Internet working & architecture · Intranet working & architecture · Devices (Hub, Modem, Switch, Router, Gateway, AP) · Cables (Coaxial, UTP, Fibre) |
+| **3** | OSI model · TCP/IP · Packets & datagrams · SSL, HTTP, FTP, Telnet · SMTP, DNS, POP · IP addressing |
+| **4** | Ad hoc concept · MANET · VANET · SPAN · FANET |
+| **5** | Need & threats · CIA and terms · Types of security · Digital certificates · Firewalls |
 
 ## Course Outcomes
 

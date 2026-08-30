@@ -174,6 +174,28 @@ You are **not** expected to code AODV. You **are** expected to say: *routes brea
 
 **Disadvantages:** unpredictable performance; complex routing; security and battery problems; not a replacement for a well-designed office LAN.
 
+## 2.7 MANET architecture (flat vs hierarchical)
+
+| Style | Idea |
+|---|---|
+| **Flat** | All nodes equal; any node may route |
+| **Hierarchical / clustered** | Cluster heads aggregate traffic (saves energy in large nets) |
+
+Intro courses usually assume a **flat** MANET. Clustering appears in advanced wireless papers.
+
+## 2.8 Worked scenario (write in 5-mark answers)
+
+A trekking team of 8 phones has **no** mobile signal. They enable a MANET/SPAN-style mesh. Phone A’s SOS message hops A→C→F to the team leader. When F walks behind a hill, the protocol finds A→D→F instead. That **route repair** is the essence of MANET. If all phones sleep to save battery, the mesh **partitions** — energy policy is part of network design.
+
+## 2.9 Security issues in MANET (short list)
+
+- **Eavesdropping** on radio  
+- **Spoofed** routing messages (blackhole: a liar says “I have the best path” then drops packets)  
+- **Selfish** nodes that receive but do not forward  
+- No natural **firewall perimeter**
+
+Mitigations (names only): encryption, authentication of routing, watchdog ideas. Detail is beyond this paper but listing threats scores marks.
+
 ---
 
 # 3. VANET — Vehicular Ad hoc Network
@@ -248,6 +270,19 @@ Other issues: Doppler shift, dense urban canyons, tunnels (radio dead zones), ce
 
 **Challenges:** extreme mobility; strict latency; authentication of messages; privacy; deployment cost of RSUs; mixed old and new cars on the same road.
 
+## 3.7 VANET characteristics (bullet list for 4 marks)
+
+1. High but **road-constrained** mobility  
+2. Enough **electrical power** compared with phones  
+3. Possible **GPS** on every node (position-based routing is attractive)  
+4. **Dense** networks in city jams; **sparse** on highways at night  
+5. Mix of **safety** (high priority) and **comfort** traffic  
+6. Need for **standard radios** so cars of different brands interoperate  
+
+## 3.8 Privacy and security in VANET
+
+A vehicle that broadcasts “I am at this junction” every 100 ms can be **tracked**. Systems use **changing identifiers (pseudonyms)** plus **certificates** so messages are authentic but not trivially linked to a driver’s name. Fake emergency messages are dangerous — **authentication** is mandatory, not optional.
+
 ---
 
 # 4. SPAN — Smartphone Ad hoc Network
@@ -314,6 +349,22 @@ This is useful in **disasters** and **huge events** (New Year crowd, stadium).
 
 **Exam line:** SPAN does not replace telecom; it is a **backup and local** collaboration network.
 
+## 4.7 SPAN as a type of MANET
+
+Write this if asked “is SPAN different from MANET?”
+
+SPAN **is** a MANET whose nodes are **smartphones** and whose radios are those already in the phone (Wi-Fi Direct, Bluetooth). Constraints come from **OS vendors** and **battery UX**, not from physics alone. VANET and FANET are also MANET families with **different mobility and power**.
+
+## 4.8 Typical radio ranges (order of magnitude)
+
+| Radio | Rough range | SPAN relevance |
+|---|---|---|
+| Bluetooth Classic / LE | ~10 m (class-dependent) | Indoor rooms, hop-heavy |
+| Wi-Fi Direct | Tens of metres | Classroom / corridor |
+| Cellular | km to tower | Not ad hoc; infrastructure |
+
+Short range means **more hops** and **more failures** when people move. That is why SPAN works best in a **crowd** (many possible relays) and poorly in a **deserted street** (no neighbours).
+
 ---
 
 # 5. FANET — Flying Ad hoc Network
@@ -369,6 +420,25 @@ FANET is often described as a **subclass of MANET** with **altitude, high speed,
 
 MANET nodes walk or sit; VANET nodes are constrained to roads and have vehicle power; FANET nodes **fly**, so links and energy budgets are different and routing must handle **three-dimensional** movement. All three share wireless, multi-hop, and security problems.
 
+## 5.6 FANET communication links
+
+| Link | Between | Use |
+|---|---|---|
+| UAV–UAV | Two drones | Mesh / formation / relay |
+| UAV–GCS | Drone and ground station | Command, telemetry, video |
+| UAV–satellite | High-altitude / remote | Extra; not always present |
+
+A **star-only** design (every drone talks only to GCS) is **not** a rich FANET. FANET emphasises **UAV–UAV** so the swarm still shares data if one drone is far from the station.
+
+## 5.7 Advantages of FANET
+
+- Rapid coverage of large or dangerous areas  
+- Relays over hills and floods where cars cannot go  
+- Temporary **aerial backbone** for rescuers’ SPAN/MANET on the ground  
+- Flexible altitude to improve line-of-sight  
+
+**Disadvantages:** flight time; weather; regulation; cost of airframes; complex 3D routing; single GCS failure if poorly designed.
+
 ---
 
 # 6. Comparison of Ad hoc Types
@@ -385,6 +455,22 @@ MANET nodes walk or sit; VANET nodes are constrained to roads and have vehicle p
 ### Shared properties (conclusion sentence)
 
 All four are **wireless**, largely **decentralised**, need **dynamic routing**, and must treat **security** as a first-class problem because the radio medium is open.
+
+## 6.1 When to choose which (application mapping)
+
+| Situation | Best-fit type | Why |
+|---|---|---|
+| Rescue team on foot, no towers | **MANET / SPAN** | Handhelds; multi-hop |
+| Highway collision warning | **VANET** | Cars already have power + GPS |
+| Stadium SMS when 4G is jammed | **SPAN** | Phones already in pockets |
+| Search a flooded valley from air | **FANET** | 3D coverage, flying relays |
+| Office of 200 desktops | **Not ad hoc** | Use infrastructure LAN (Units 1–2) |
+
+**Exam warning:** Ad hoc is **not** “better Wi-Fi”. It is for **no infrastructure / high mobility**. A college lab should still use a **switch and AP**.
+
+## 6.2 Why wired routing protocols (RIP/OSPF style) struggle here
+
+Wired protocols assume **links stay up** for minutes or hours and that a router has **stable neighbours**. In ad hoc nets a neighbour may vanish in **seconds**. Flooding full topology too often **wastes battery and radio**. Hence **on-demand** routing (find a path when you send) is popular in MANET textbooks.
 
 ---
 

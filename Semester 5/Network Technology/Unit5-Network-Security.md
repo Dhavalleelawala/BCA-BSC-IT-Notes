@@ -80,6 +80,25 @@ Perfect security that nobody can use is useless. Good security is:
 
 A firewall with a password of `1234` fails. An HTTPS site with an expired certificate also fails user trust.
 
+## 1.6 Attack sources (where threats come from)
+
+| Source | Example |
+|---|---|
+| **External** | Scanner on the Internet, DDoS botnet |
+| **Internal** | Infected student laptop on LAN |
+| **Physical** | Someone plugging a rogue AP |
+| **Supply chain** | Malicious USB “gift” |
+| **Social** | Phone call pretending to be IT support |
+
+Exams like the line: “The weakest link is often the **user**, not the router.”
+
+## 1.7 Security services vs mechanisms (short)
+
+**Service** = what you want (secrecy, authenticity).  
+**Mechanism** = how you get it (AES encryption, password, firewall rule).
+
+CIA are **services**. TLS, firewalls and CCTV are **mechanisms**.
+
 ---
 
 # 2. Security Goals and Basic Terminologies
@@ -141,6 +160,24 @@ AAA = Authentication, Authorisation, Accounting.
 - Update OS and firmware  
 
 These are “operational security” as much as technology.
+
+## 2.6 Hash vs encryption (students mix these)
+
+| Encryption | Hashing |
+|---|---|
+| Reversible with a key | One-way (no “decrypt”) |
+| Goal: secrecy | Goal: integrity / store passwords |
+| AES, RSA | SHA-256, SHA-3 |
+
+If the question is “how do we check a file was not changed?”, answer **hash**. If “how do we hide a message on the wire?”, answer **encryption**.
+
+## 2.7 Identification vs authentication vs authorisation (three lines)
+
+1. **Identification:** “I claim I am `student123`.”  
+2. **Authentication:** “Here is my password/OTP — the system believes me.”  
+3. **Authorisation:** “As a student I may view marks, not edit them.”
+
+Skipping step 2 (trusting a typed name only) is a classic failure.
 
 ---
 
@@ -234,6 +271,20 @@ Good design uses **defence in depth**: many layers so one failure is not total f
 | Asymmetric | Public + private | Certificates, key exchange, signatures |
 | Hash | No decryption | Integrity, password hashes |
 
+## 3.12 VPN as a network-security tool (short)
+
+A **VPN** encrypts traffic between a remote user and the organisation (or between two sites). It supports **confidentiality** and can support **authentication**. It does **not** replace a firewall: it is a **secure path**, while the firewall is a **policy gate**. Together they are common in intranet remote access (Unit 2).
+
+## 3.13 Wireless security checklist (college Wi-Fi)
+
+1. Use **WPA2 or WPA3**; never open exam Wi-Fi  
+2. Separate **guest** SSID (Internet only) from **staff** SSID  
+3. Prefer **802.1X** (college ID login) over a single shared password  
+4. Change default AP admin passwords  
+5. Place APs so rogue “free campus Wi-Fi” APs are noticed  
+
+Open Wi-Fi + HTTP passwords = textbook **eavesdropping**.
+
 ---
 
 # 4. Security with Certificates
@@ -318,6 +369,27 @@ Servers can also demand a **client certificate** (rare for public websites; used
 - Certificates do not stop a **phishing** site that has its **own** valid cert for `bankk.com` (look-alike name)
 
 **Always check the spelling of the domain**, not only the padlock.
+
+## 4.9 Types of certificates you may hear about
+
+| Type | Who is checked | Typical use |
+|---|---|---|
+| **DV** (Domain Validation) | Control of the domain | Most websites |
+| **OV** (Organisation Validation) | Company identity too | Corporate sites |
+| **EV** (Extended Validation) | Stricter checks | Some banks (UI hints have changed over years) |
+| **Wildcard** | `*.college.edu` | Many hostnames, one cert |
+| **Code signing** | Software publisher | OS warns if unsigned apps |
+
+For this course, **DV + HTTPS** is enough; others are extra marks.
+
+## 4.10 What a browser warning means (practical)
+
+| Warning | Likely cause | Student action |
+|---|---|---|
+| Certificate expired | Server admin forgot renewal | Do not enter passwords; tell admin |
+| Name mismatch | Cert is for another hostname | Check URL |
+| Unknown CA / self-signed | Lab server or attacker | Lab: teacher may ask you to proceed; public net: **stop** |
+| Revoked | Key compromised | Stop |
 
 ---
 
@@ -432,6 +504,29 @@ Internet -- Border FW -- [DMZ: web]
 | **Certificate / TLS** | **Encrypt** and **authenticate** a channel |
 
 You need all three in a real organisation.
+
+## 5.9 Firewall vs IDS vs IPS (extra comparison)
+
+| Tool | Behaviour |
+|---|---|
+| **Firewall** | Allow/deny by policy (door) |
+| **IDS** | Intrusion **Detection**: **alerts** (CCTV) |
+| **IPS** | Intrusion **Prevention**: **blocks** suspicious patterns inline |
+
+NGFW often includes IPS features. If the paper only says firewall, do not spend the whole answer on IDS.
+
+## 5.10 DMZ in one paragraph
+
+A **DMZ (Demilitarised Zone)** is a **semi-trusted** network segment for servers that **must** be reachable from the Internet (college website). The **database** stays on a more private LAN. If the website is hacked, the firewall still stands between the attacker and student records. Draw two firewalls or one firewall with three interfaces: WAN, DMZ, LAN.
+
+## 5.11 Best practices (conclusion list)
+
+1. Default **deny** inbound from Internet  
+2. Allow only needed ports (443, maybe 22 from admin IPs)  
+3. Separate student / staff / server **VLANs**  
+4. Combine perimeter firewall + **host** firewall  
+5. Read **logs**; unused rules rot  
+6. Pair with **TLS**, **patches**, **backups**, **user training**
 
 ---
 
