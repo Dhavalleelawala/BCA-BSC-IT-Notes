@@ -19,6 +19,8 @@
 4. Complete [Home Assignments](./Home-Assignments.md) (3 CA assignments)  
 5. Attempt the [Practice Exam](./Practice-Exam-Full-Paper.md) before MSE/SEE  
 
+**Note depth:** Each unit is written as **~8–10 printed pages**. Each major topic inside a unit is a **2–3 page** explanation (definitions, working, tables, diagrams, advantages/disadvantages, exam points).
+
 Also read: [Student Guide](../../STUDENT-GUIDE.md) · [All Subjects](../../README.md)
 
 ## Repository path

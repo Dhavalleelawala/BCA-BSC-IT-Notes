@@ -3,16 +3,17 @@
 **Course:** Network Technology (006301509) — Semester 5  
 **Hours:** 12 | **Weightage:** 20%  
 **Level:** Beginner–Intermediate  
+**Study load:** ~8–10 printed pages · each major topic is a 2–3 page explanation  
 
 ---
 
 ## Table of Contents
 
-1. [Why Network Security?](#1-why-network-security)
-2. [Security Goals & Basic Terminologies](#2-security-goals--basic-terminologies)
-3. [Various Types of Security](#3-various-types-of-security)
-4. [Security with Certificates](#4-security-with-certificates)
-5. [Firewalls](#5-firewalls)
+1. [Why Network Security? Threats and Need](#1-why-network-security-threats-and-need) *(~2 pages)*
+2. [Security Goals and Basic Terminologies](#2-security-goals-and-basic-terminologies) *(~2 pages)*
+3. [Various Types of Security](#3-various-types-of-security) *(~2–3 pages)*
+4. [Security with Certificates](#4-security-with-certificates) *(~2–3 pages)*
+5. [Firewalls](#5-firewalls) *(~2–3 pages)*
 6. [Summary Cheat Sheet](#6-summary-cheat-sheet)
 7. [Exam Practice Questions](#7-exam-practice-questions)
 
@@ -20,182 +21,417 @@
 
 ## Learning Outcomes
 
-- State CIA triad and basic security terms  
-- Describe types of security (network, host, app, physical…)  
-- Explain digital certificates and HTTPS trust  
-- Explain firewall types and placement  
+- Explain why networks need security and name common threats  
+- State the CIA triad and related terms (authentication, encryption, …)  
+- Describe types of security (physical, network, host, application, …)  
+- Explain digital certificates, CA and HTTPS trust  
+- Explain firewall types, placement, uses and limits  
 
 ---
 
-# 1. Why Network Security?
+# 1. Why Network Security? Threats and Need
 
-Networks face threats because data travels over shared/public media.
+## 1.1 What is network security?
 
-### Common threats
-| Threat | Meaning |
-|---|---|
-| Eavesdropping | Listening to traffic |
-| Spoofing | Faking identity/IP/MAC |
-| MITM | Man-in-the-middle intercept/modify |
-| Malware | Virus, worm, ransomware via net |
-| DoS / DDoS | Overwhelm service |
-| Phishing | Fake sites/mail to steal credentials |
-| Unauthorized access | Intrusion into systems |
+**Network security** is the set of policies, tools and practices that **protect** the confidentiality, integrity and availability of data and systems as information **travels across** or **is accessed through** a network.
 
-### Security is needed for
-- Confidential business/student data  
-- Online banking & passwords  
-- Privacy  
-- Service availability  
+It is not only “antivirus”. It includes firewalls, encryption, passwords, certificates, user training and physical locks on the server room.
+
+> **Exam definition:** Network security is the process of protecting data, devices and resources on a computer network from unauthorised access, misuse, modification or denial of service.
+
+## 1.2 Why networks are easy to attack
+
+- Data travels on **shared** cables and **open** radio (Wi-Fi).  
+- The **Internet** connects you to millions of unknown machines.  
+- Users click phishing links and reuse passwords.  
+- Software always has **bugs** (vulnerabilities).  
+- Insider employees may leak data accidentally or on purpose.
+
+A standalone PC in a locked room is simpler to protect than a college with 2000 Wi-Fi users.
+
+## 1.3 Common threats (learn with one-line meaning)
+
+| Threat | Meaning | Simple example |
+|---|---|---|
+| **Eavesdropping / sniffing** | Reading others’ traffic | Catching HTTP passwords on open Wi-Fi |
+| **Spoofing** | Faking identity (IP, MAC, email) | Fake bank website |
+| **MITM** | Man-in-the-middle intercepts and maybe changes data | Fake Wi-Fi hotspot |
+| **Malware** | Virus, worm, trojan, ransomware | Email attachment encrypts files |
+| **DoS / DDoS** | Flood a service so nobody can use it | Website goes down during an attack |
+| **Phishing** | Trick humans into giving secrets | Fake “reset password” mail |
+| **Unauthorised access** | Login without permission | Stolen password |
+| **Replay** | Re-send a captured valid message | Repeat a payment request |
+| **SQL injection / web attacks** | Abuse of applications | Extra topic; app security |
+| **Insider threat** | Abuse by authorised user | Copying student database to USB |
+
+## 1.4 What we are trying to protect
+
+- Student / customer **personal data**  
+- Passwords and **session cookies**  
+- Exam servers and **availability** of ERP  
+- Organisation **reputation** and legal duty (privacy laws)  
+- **Banking** and payment traffic  
+
+## 1.5 Security is a balance
+
+Perfect security that nobody can use is useless. Good security is:
+
+**Usable + reasonably strong + monitored + updated.**
+
+A firewall with a password of `1234` fails. An HTTPS site with an expired certificate also fails user trust.
 
 ---
 
-# 2. Security Goals & Basic Terminologies
+# 2. Security Goals and Basic Terminologies
 
-### CIA Triad
-| Goal | Meaning |
-|---|---|
-| **Confidentiality** | Only authorized can read |
-| **Integrity** | Data not altered unnoticed |
-| **Availability** | Systems usable when needed |
+## 2.1 CIA triad (must write in every intro answer)
 
-### Extra goals
-- **Authentication** — verify identity  
-- **Authorization** — verify permissions  
-- **Non-repudiation** — cannot deny an action  
-- **Accounting / Auditing** — log who did what  
+| Goal | Meaning | Attack that breaks it | Typical control |
+|---|---|---|---|
+| **Confidentiality** | Only authorised people can **read** | Sniffing, stolen laptop | Encryption, access control |
+| **Integrity** | Data is not **changed** unnoticed | MITM altering a marksheet | Hashing, signatures, checksums |
+| **Availability** | Systems work **when needed** | DDoS, ransomware, cut fibre | Backups, redundant links, DDoS protection |
 
-### Useful terms
+Memory: **CIA** = Confidentiality, Integrity, Availability.
+
+## 2.2 Extra goals (AAA and friends)
+
 | Term | Meaning |
 |---|---|
-| Encryption | Scramble data with key |
-| Decryption | Restore readable data |
-| Plaintext / Ciphertext | Original / encrypted form |
-| Hashing | Fixed fingerprint (integrity check) |
-| Vulnerability | Weakness |
-| Attack | Exploit of weakness |
-| Policy | Rules for acceptable use & protection |
+| **Authentication** | Prove **who you are** (password, OTP, biometrics, certificate) |
+| **Authorisation** | Prove **what you may do** (student cannot edit marks) |
+| **Accounting / Auditing** | **Log** who did what, when |
+| **Non-repudiation** | You cannot deny sending a signed message |
+| **Privacy** | Personal data is used only as allowed |
+
+AAA = Authentication, Authorisation, Accounting.
+
+## 2.3 Cryptography terms (introductory)
+
+| Term | Meaning |
+|---|---|
+| **Plaintext** | Readable original data |
+| **Ciphertext** | Scrambled output of encryption |
+| **Encryption** | Plaintext → ciphertext using a **key** |
+| **Decryption** | Reverse, with the correct key |
+| **Key** | Secret (or key pair) that controls the cipher |
+| **Symmetric crypto** | **Same** key to lock and unlock (fast; AES) |
+| **Asymmetric crypto** | **Public** key encrypts / verifies; **private** key decrypts / signs (RSA, ECC) |
+| **Hash** | One-way fingerprint (SHA-256); used for integrity and password storage |
+| **Digital signature** | Hash of message encrypted with sender’s **private** key |
+
+**How HTTPS uses both:** asymmetric crypto to authenticate the server and agree a session key; then **symmetric** crypto for the bulk of the page (faster).
+
+## 2.4 Vulnerability, threat, attack, risk
+
+| Word | Meaning |
+|---|---|
+| **Vulnerability** | Weakness (unpatched software, default password) |
+| **Threat** | Potential danger (hacker, fire, insider) |
+| **Attack** | Actual attempt to exploit a weakness |
+| **Risk** | Chance × impact |
+| **Policy** | Written rules (password length, USB banned) |
+| **Control / countermeasure** | Firewall rule, training, backup |
+
+## 2.5 Password and access basics (practical)
+
+- Unique passwords; password **manager**; **MFA** (OTP)  
+- Least privilege: give only needed rights  
+- Disable unused accounts (passed-out students)  
+- Update OS and firmware  
+
+These are “operational security” as much as technology.
 
 ---
 
 # 3. Various Types of Security
 
-Introductory classification:
+Security is **layered**. One lock is not enough. Exams ask you to **classify** types and give examples.
 
-| Type | Focus | Examples |
+## 3.1 Physical security
+
+Protects **buildings and hardware**.
+
+Examples: locks, CCTV, visitor badges, server-room access, fire suppression, preventing someone from plugging a rogue laptop into a switch.
+
+Without physical security, an attacker can steal a disk or reset a router.
+
+## 3.2 Network security
+
+Protects **traffic and the perimeter**.
+
+Examples: **firewall**, VPN, IDS/IPS, network segmentation (VLANs), secure Wi-Fi (**WPA3**), disabling unused ports, switch port security.
+
+This is the heart of this unit, together with certificates and firewalls.
+
+## 3.3 Host / endpoint security
+
+Protects **each PC, phone, server**.
+
+Examples: antivirus / EDR, host firewall, patching, disk encryption, disabling USB boot.
+
+A perfect perimeter fails if a student’s laptop is already infected.
+
+## 3.4 Application security
+
+Protects **software** (web ERP, mobile app).
+
+Examples: input validation, secure session cookies, HTTPS only, least-privilege database accounts.
+
+## 3.5 Data security
+
+Protects **information** itself, at rest and in transit.
+
+Examples: encrypt database backups, HTTPS, classify data (public / internal / confidential), proper disposal of old hard disks.
+
+## 3.6 Operational / human security
+
+Protects against **process and people** failures.
+
+Examples: security policy, awareness training (“don’t open unknown zip files”), incident response plan, background checks for admins.
+
+Most breaches involve a human click.
+
+## 3.7 Wireless security
+
+Wi-Fi is radio: anyone nearby can try to join.
+
+Examples: WPA2/WPA3-Enterprise in college; no open SSID for exams; guest network isolated from servers; disable WPS if weak.
+
+## 3.8 Cloud security (short extra)
+
+If ERP is hosted on the cloud: identity management, encrypted connections, correct sharing settings. Same CIA goals, different location.
+
+## 3.9 Summary table of types
+
+| Type | Focus | Example control |
 |---|---|---|
-| **Physical security** | Hardware & premises | Locks, CCTV, server room access |
-| **Network security** | Protect traffic & perimeter | Firewall, VPN, IDS/IPS |
-| **Host / Endpoint security** | Individual devices | Antivirus, patching, host firewall |
-| **Application security** | Apps & APIs | Secure coding, input validation |
-| **Data security** | Stored/transmitted data | Encryption at rest/in transit |
-| **Operational security** | Processes & people | Passwords policy, training |
-| **Cloud security** | Cloud resources | IAM, secure configs |
-| **Wireless security** | Wi-Fi | WPA2/WPA3, hide weak open SSIDs |
+| Physical | Premises, hardware | Locked rack |
+| Network | Packets, perimeter | Firewall, VPN |
+| Host | One device | Antivirus, patches |
+| Application | Software logic | Secure coding |
+| Data | Stored/transmitted info | Encryption |
+| Operational | People and process | Training, policy |
+| Wireless | Radio LAN | WPA3 |
+| Cloud | Rented infrastructure | IAM, HTTPS |
 
-### Security controls (idea)
-1. **Preventive** — firewall rules, strong passwords  
-2. **Detective** — logs, IDS alerts  
-3. **Corrective** — patch, isolate infected host  
+## 3.10 Types of controls (another classification)
 
-### Cryptography (intro)
-| Kind | Use |
-|---|---|
-| Symmetric (one shared key) | Fast bulk encryption |
-| Asymmetric (public/private key) | Key exchange, signatures, certificates |
-| Hash (SHA family) | Integrity |
+| Class | When it acts | Example |
+|---|---|---|
+| **Preventive** | Stops incident | Firewall deny, strong password |
+| **Detective** | Notices incident | Logs, IDS alert |
+| **Corrective** | Recovers | Restore backup, isolate PC |
+| **Deterrent** | Discourages | Warning banner, CCTV visible |
+
+Good design uses **defence in depth**: many layers so one failure is not total failure.
+
+## 3.11 Types of cryptography (tied to “types of security”)
+
+| Kind | Keys | Use |
+|---|---|---|
+| Symmetric | One shared secret | Fast bulk data (VPN tunnel traffic) |
+| Asymmetric | Public + private | Certificates, key exchange, signatures |
+| Hash | No decryption | Integrity, password hashes |
 
 ---
 
 # 4. Security with Certificates
 
-## 4.1 Problem
-How does your browser know `https://bank.example.com` is really that bank and not an attacker?
+## 4.1 The problem certificates solve
 
-## 4.2 Digital certificate
-A **digital certificate** is an electronic document that binds:
-- Identity (domain / organization)  
-- **Public key**  
-- Issuer information  
-- Validity period  
+When you visit `https://bank.example.com`, two questions matter:
 
-Usually issued by a trusted **Certificate Authority (CA)**.
+1. Is the data **encrypted** so a café Wi-Fi spy cannot read it?  
+2. Are you really talking to **that bank**, not a criminal laptop?
 
-### Contents (typical)
-- Subject name (e.g., website CN)  
-- Public key  
-- Issuer (CA)  
-- Valid from / to  
-- Digital signature of CA  
+Encryption without identity is dangerous: you might encrypt beautifully **to the attacker**. **Digital certificates** bind a **name** (the website) to a **public key**, and a trusted **Certificate Authority (CA)** **signs** that binding.
 
-## 4.3 How HTTPS uses certificates (simple)
-1. Browser connects to server on 443  
-2. Server sends its certificate  
-3. Browser checks: signed by trusted CA? expired? name matches?  
-4. Secure session keys established (TLS)  
-5. HTTP traffic encrypted  
+## 4.2 What is a digital certificate?
 
-```
-Browser --(check cert)--> Server
-        <==== TLS encrypted channel ====>
-```
+A **digital certificate** is an electronic document (commonly **X.509**) that contains:
 
-### Benefits
-- Confidentiality (encryption)  
-- Integrity  
-- Authentication of server (and optionally client)  
-
-### Related terms
-| Term | Meaning |
+| Field | Meaning |
 |---|---|
-| CA | Certificate Authority |
-| TLS/SSL | Protocols for secure channel |
-| Self-signed cert | Signed by itself (OK for lab; browsers warn) |
-| PKI | Public Key Infrastructure |
+| **Subject** | Who it belongs to (e.g. `www.college.edu`) |
+| **Public key** | The subject’s public key |
+| **Issuer** | The CA that signed it |
+| **Validity** | Not-before and not-after dates |
+| **Serial number** | Unique ID at that CA |
+| **Signature** | CA’s digital signature over the contents |
+| **Key usage** | What the key is allowed to do |
+
+> **Exam definition:** A digital certificate is a digitally signed document that binds a public key to an identity and is issued by a trusted Certificate Authority.
+
+## 4.3 Certificate Authority (CA) and PKI
+
+**CA** = trusted organisation that **verifies** identity (at some level) and **issues** certificates.
+
+**PKI (Public Key Infrastructure)** = CAs, certificates, policies, and **revocation** (CRL / OCSP) so stolen certificates can be cancelled.
+
+Your browser and OS ship with a list of **trusted root CAs**. If a certificate chains up to a trusted root, the browser accepts it (unless expired, revoked, or name mismatch).
+
+## 4.4 How HTTPS uses certificates (step-by-step)
+
+```
+Browser                         Web server
+   |                                 |
+   |  1. TCP connect to port 443     |
+   |  2. TLS handshake starts        |
+   |<---- 3. Server certificate -----|
+   |  4. Check: CA? dates? name?     |
+   |  5. Agree session keys          |
+   |======== encrypted HTTP =========|
+```
+
+1. Client connects to port **443**.  
+2. Server sends its **certificate** (and chain).  
+3. Browser checks:  
+   - Signed by a **trusted CA**?  
+   - **Not expired** / not used too early?  
+   - **Domain name** matches the URL?  
+   - **Not revoked** (when checked)?  
+4. Browser uses the **public key** in the certificate as part of key agreement (modern TLS uses ECDHE; older stories said “encrypt the session key with the public key” — both ideas show *asymmetric crypto starts the session*).  
+5. Further HTTP is **encrypted** with fast symmetric keys.  
+6. User may see a padlock; warnings appear if the check fails.
+
+## 4.5 Self-signed certificates
+
+A **self-signed** certificate is signed by **itself**, not by a public CA. Useful in a **lab**. Browsers show a warning on the public Internet because **anyone** can self-sign the name `bank.com`.
+
+## 4.6 Client certificates (optional extra)
+
+Servers can also demand a **client certificate** (rare for public websites; used in some VPNs and government portals). Same idea: prove the **user/device** identity.
+
+## 4.7 Benefits of certificate-based security
+
+- **Confidentiality** of the session  
+- **Integrity** of the bytes  
+- **Authentication** of the server (and optionally client)  
+- Users do not have to phone the bank to ask for a raw public key  
+
+## 4.8 Limitations
+
+- Users click through warnings (human failure)  
+- Stolen private key + not-yet-revoked cert is dangerous  
+- Fake CAs or compromised CAs are catastrophic (rare)  
+- Certificates do not stop a **phishing** site that has its **own** valid cert for `bankk.com` (look-alike name)
+
+**Always check the spelling of the domain**, not only the padlock.
 
 ---
 
 # 5. Firewalls
 
-A **firewall** is a security system that **monitors and filters** incoming/outgoing network traffic based on rules.
+## 5.1 Definition and idea
+
+A **firewall** is a security system — hardware, software, or both — that **monitors and filters** incoming and outgoing **network traffic** according to a **rule set**, allowing or blocking packets/connections.
 
 ```
-Internet  conf  Firewall  conf  Internal LAN
+   Untrusted Internet  ----  [ FIREWALL ]  ----  Trusted LAN
+                              allow / deny
+                              log
 ```
 
-### What firewalls can do
-- Allow / deny by IP, port, protocol  
-- Block dangerous services  
-- Log connection attempts  
-- (Advanced) inspect application content  
+> **Exam definition:** A firewall is a network security device or software that sits between networks and permits or denies traffic based on predetermined security rules.
 
-### Types of firewalls
+It is a **checkpoint**, not a full antivirus and not a complete IDS (though next-gen boxes combine features).
 
-| Type | Working idea |
+## 5.2 What firewalls can do
+
+- Allow/deny by **IP address, port, protocol** (TCP/UDP)  
+- Block dangerous services (e.g. Telnet from Internet)  
+- Hide internal IPs (**NAT** often on the same box)  
+- **Log** connection attempts for audit  
+- Advanced: inspect HTTP, block malware URLs, control apps (WhatsApp vs banking)
+
+## 5.3 Types of firewalls
+
+### Packet-filtering firewall
+
+Looks at **headers only**: source/dest IP, port, protocol, some flags.
+
+**+** Fast, cheap, simple  
+**−** No deep understanding of “is this part of a real web session?”; cannot easily stop application attacks  
+
+### Stateful inspection firewall
+
+Remembers **connection state**. If you started a TCP session out to port 443, related return packets are allowed. Random incoming SYN to your PC can be denied.
+
+**+** Smarter than simple filters; standard in routers  
+**−** Still limited against encrypted malware and web bugs  
+
+### Proxy / application gateway
+
+The firewall **terminates** the client connection and opens a **new** one to the server (HTTP proxy). It can cache, authenticate users, and filter URLs.
+
+**+** User-level control, content checks  
+**−** Slower; must support each application  
+
+### Next-Generation Firewall (NGFW)
+
+Adds **application awareness**, intrusion prevention, threat intelligence. Mention as “modern enterprise firewall”.
+
+### Host-based vs network-based
+
+| Host-based | Network-based |
 |---|---|
-| **Packet filtering** | Check headers (IP, port); fast; limited context |
-| **Stateful inspection** | Tracks connection state; smarter allow/deny |
-| **Proxy / Application gateway** | Intermediate for apps (HTTP proxy etc.) |
-| **Next-Gen (NGFW)** | Deep inspection, app awareness, threat intel |
-| **Host-based** | Software on one PC/server |
-| **Network-based** | At network boundary |
+| Software on **one** PC (Windows Defender Firewall) | Appliance / router at the **boundary** |
+| Protects that endpoint even on a café network | Protects the whole office LAN |
+| User might disable it | Centrally managed |
 
-### Placement examples
-1. Between Internet and office LAN  
-2. Between student Wi-Fi and exam server VLAN  
-3. On each laptop (Windows Defender Firewall)
+Good practice: **both** (defence in depth).
 
-### Limitations
-- Cannot stop all insider attacks alone  
-- Misconfiguration risk  
-- Encrypted malware may bypass simple filters  
-- Needs updates + monitoring  
+## 5.4 Placement examples
 
-### Firewall vs Antivirus (exam)
-| Firewall | Antivirus |
+1. **Perimeter:** Internet ↔ college LAN  
+2. **DMZ:** public web server in a middle zone; database stays internal  
+3. **Internal:** student Wi-Fi VLAN cannot reach exam VLAN  
+4. **Host:** laptop firewall in addition to the perimeter  
+
+```
+Internet -- Border FW -- [DMZ: web] 
+                |
+            Internal FW -- [LAN: PCs, DB]
+```
+
+## 5.5 Sample rules (teaching only)
+
+| Rule | Action | Meaning |
+|---|---|---|
+| LAN → Internet TCP 443 | Allow | HTTPS browsing |
+| Internet → LAN TCP 23 | Deny | No Telnet from outside |
+| Internet → DMZ TCP 443 | Allow | Public website |
+| Internet → LAN any | Deny | Default deny inbound |
+
+**Default deny** (block unless allowed) is safer than default allow.
+
+## 5.6 Advantages
+
+- Central control of traffic  
+- Reduces exposure of internal hosts  
+- Logging for incidents  
+- NAT hides internal addressing  
+- Can enforce policy (no peer-to-peer, etc.)
+
+## 5.7 Limitations (must mention in long answers)
+
+- **Misconfiguration** is common (“allow any any”)  
+- Does not stop **encrypted** bad traffic if it only sees TLS  
+- **Insiders** already inside the LAN  
+- **Phishing** on allowed HTTPS  
+- Needs **updates** and monitoring  
+- Not a substitute for patching and backups  
+
+## 5.8 Firewall vs antivirus vs certificate (exam trap)
+
+| Tool | Job |
 |---|---|
-| Filters network traffic | Detects malicious files/behavior |
-| Perimeter/host network control | Endpoint malware focus |
+| **Firewall** | Filter **network** flows |
+| **Antivirus** | Detect **malicious files/behaviour** on a host |
+| **Certificate / TLS** | **Encrypt** and **authenticate** a channel |
+
+You need all three in a real organisation.
 
 ---
 
@@ -204,31 +440,42 @@ Internet  conf  Firewall  conf  Internal LAN
 | Topic | Key |
 |---|---|
 | CIA | Confidentiality, Integrity, Availability |
-| Threats | Spoofing, MITM, malware, phishing, DoS |
+| AuthN / AuthZ | Who you are / what you may do |
+| Threats | Sniffing, spoofing, MITM, malware, phishing, DoS |
+| Types | Physical, network, host, app, data, operational, wireless |
 | Certificate | Binds identity + public key; CA signed |
-| HTTPS | HTTP + TLS + certificate trust |
+| HTTPS | HTTP + TLS + cert check on 443 |
+| PKI | CAs, certs, revocation |
 | Firewall | Rule-based traffic filter |
-| Packet filter | Header-based |
+| Packet filter | Headers only |
 | Stateful | Tracks sessions |
+| Proxy | Application middlebox |
+| Host FW | On the PC; Network FW at the edge |
 
 ---
 
 # 7. Exam Practice Questions
 
 ## Short
-1. What is network security?  
-2. Explain CIA triad.  
-3. What is a digital certificate?  
-4. Role of Certificate Authority.  
-5. Define firewall.  
-6. Packet filtering vs stateful firewall.  
-7. Any four types of security.  
+
+1. Define network security.  
+2. Explain CIA triad with one example each.  
+3. Authentication vs authorisation.  
+4. List any four types of security.  
+5. What is a digital certificate?  
+6. Role of a Certificate Authority.  
+7. Define firewall. Packet filter vs stateful.  
+8. Firewall vs antivirus (two points).  
+9. What is a self-signed certificate?  
+10. Name four common network threats.
 
 ## Long
+
 1. Explain various types of security with examples.  
-2. Security with certificates — how HTTPS builds trust.  
-3. Firewalls: types, working, advantages, limitations.  
-4. Discuss common network threats and basic countermeasures.  
+2. Security with certificates: how HTTPS builds trust. Draw handshake outline.  
+3. Firewalls: working, types, placement, advantages, limitations.  
+4. Discuss common threats and map each to a countermeasure (encryption, firewall, training, …).  
+5. “Padlock in the browser means the site is safe.” Discuss (certificates vs phishing).
 
 ---
 
